@@ -240,6 +240,12 @@
   .stamp { align-self: flex-start; margin-top: .75rem; font-family: var(--display); font-size: 2rem; line-height: 1.2; color: var(--dahon); border: 3px solid var(--dahon); border-radius: .6rem; padding: .2rem 1rem; rotate: -8deg; }
   #stamp.show { animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes stamp { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
+  .ask { margin: 1.1rem 0; padding: 1.1rem; border-radius: 1.25rem; background: rgba(255,255,255,.75); border: 2px dashed var(--mango); text-align: center; }
+  .ask-q { font-size: 1.6rem; margin-bottom: .4rem; }
+  .gp-form { display: grid; gap: .9rem; text-align: left; margin-top: .8rem; }
+  .gp-form fieldset { border: 0; padding: 0; margin: 0; }
+  .gp-form legend { font-weight: 700; margin-bottom: .35rem; }
+  .gp-form .btn[hidden] { display: none; }
   .gp-list { list-style: none; padding: 0; columns: 2 12rem; column-gap: 2rem; margin-top: .75rem; }
   .gp-list li { padding: .2rem 0; break-inside: avoid; }
   .gp { margin-top: 1.25rem; }
@@ -469,7 +475,7 @@
   <div class="ns">
     <p>Imbitasyon</p>
     <h1>Avree</h1>
-    <p>You're invited to the binyag (christening) of Avree Bermudez. Ninong and ninang, you are our chosen godparents.</p>
+    <p>You're invited to the binyag (christening) of Avree Bermudez. Ninong and ninang, will you be our godparents?</p>
     <p><strong>Saturday, December 12, 2026, 10:00 AM</strong> (placeholder date)</p>
     <p>Binyag: Your church name here, Church address, City, Philippines</p>
     <p>Please reply by December 1, 2026. Contact: your phone number here.</p>
@@ -516,6 +522,36 @@
     <div class="page-inner">
       <h2 class="title">You are our chosen godparents</h2>
       <p class="note" id="gpNote"></p>
+      <div class="ask" id="gpAsk">
+        <h2 class="title ask-q">Will you be our Ninong / Ninang for baby Avree?</h2>
+        <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure, and "Maybe later" is a fine answer.</p>
+        <div class="gp-form">
+          <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name"></div>
+          <fieldset>
+            <legend>I would be Avree's</legend>
+            <div class="choice">
+              <label><input type="radio" name="gpRole" value="ninong" checked><span>Ninong</span></label>
+              <label><input type="radio" name="gpRole" value="ninang"><span>Ninang</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>My answer</legend>
+            <div class="choice">
+              <label><input type="radio" name="gpAns" value="yes" checked><span>Yes, I'd be honored</span></label>
+              <label><input type="radio" name="gpAns" value="later"><span>Maybe later</span></label>
+            </div>
+          </fieldset>
+          <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="gpCopy">Copy my answer</button>
+            <button class="btn ghost" type="button" id="gpSms" hidden>Answer by text</button>
+            <button class="btn ghost" type="button" id="gpMsgr" hidden>Answer on Messenger</button>
+            <button class="btn ghost" type="button" id="gpVbr" hidden>Answer on Viber</button>
+          </div>
+          <p class="status" id="gpStatus" role="status"></p>
+          <p class="thank-card" id="gpThanks" role="status" hidden></p>
+        </div>
+      </div>
       <div class="gp" id="gpSection">
         <h2 class="title" style="font-size:1.6rem">Avree's ninongs and ninangs</h2>
         <ul class="gp-list" id="gpList"></ul>
@@ -1343,8 +1379,9 @@ function buildMessage() {
 }
 /* Open an app link. Thank the guest only after a real copy or after the page really lost focus
    (the app opened). A silent failure (blocked sms: or viber:) shows a hint and no thank-you. */
-async function sendVia(url, what) {
-  const text = buildMessage(); if (!text) return;
+async function sendVia(url, what, ctx) {
+  const status = ctx ? ctx.st : $("#status");
+  const text = ctx ? ctx.build() : buildMessage(); if (!text) return;
   let copied = false, left = false;
   try { await navigator.clipboard.writeText(text); copied = true; } catch {}
   const mark = () => { left = true; };
@@ -1358,8 +1395,7 @@ async function sendVia(url, what) {
     document.removeEventListener("visibilitychange", vis);
     if (left || copied) {
       status.textContent = left ? `Press send in ${what} to finish your reply.` + (copied ? " (Reply copied too.)" : "") : `Could not open ${what}. Your reply is copied. Paste it into a message to us.`;
-      thank();
-      if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50);
+      if (ctx) ctx.done(); else { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }
     } else {
       status.className = "status error";
       status.textContent = `Could not open ${what}. Please select the reply above and send it to us yourself.`;
@@ -1387,6 +1423,41 @@ function thank() {
   c.textContent = isGoing() ? `Salamat, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Salamat, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
   c.hidden = false;
 }
+
+/* ---------- Godparent request: Yes / Maybe later, same reply flow as the RSVP ---------- */
+const gpSt = $("#gpStatus"), gpf = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
+function gpCompose(name) {
+  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
+  return gpf("gpAns") === "yes"
+    ? `Hi! This is ${name}. Yes, I'd be honored to be Avree's ${role.toLowerCase()}!`
+    : `Hi! This is ${name}. I'd love to be Avree's ${role.toLowerCase()}. Can I answer you a little later?`;
+}
+const gpUpdate = () => { $("#gpPreview").textContent = gpCompose($("#gpName").value.trim() || "(your name)"); };
+$("#gpAsk").addEventListener("input", gpUpdate); $("#gpAsk").addEventListener("change", gpUpdate); gpUpdate();
+function gpBuild() {
+  const n = $("#gpName").value.trim();
+  if (!n) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return null; }
+  gpSt.className = "status"; return gpCompose(n);
+}
+function gpDone() {
+  const c = $("#gpThanks"), yes = gpf("gpAns") === "yes";
+  c.textContent = yes ? `Salamat, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Salamat, ${$("#gpName").value.trim()}. Take your time. We love you.`;
+  c.hidden = false;
+  if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
+}
+const gpCtx = { st: gpSt, build: gpBuild, done: gpDone };
+if (!CONFIG.rsvpPhone) $("#gpSms").hidden = true; else $("#gpSms").hidden = false;
+if (CONFIG.rsvpMessenger) $("#gpMsgr").hidden = false;
+if (CONFIG.rsvpViber) $("#gpVbr").hidden = false;
+$("#gpSms").addEventListener("click", () => { const t = gpBuild(); if (t) sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app", gpCtx); });
+$("#gpMsgr").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger", gpCtx));
+$("#gpVbr").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber", gpCtx));
+$("#gpCopy").addEventListener("click", async () => {
+  const t = gpBuild(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); gpSt.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
+  catch { gpSt.textContent = "Copy didn't work. Please select and copy the answer above."; return; }
+  gpDone();
+});
 
 /* ---------- Confetti ---------- */
 const cv = $("#confetti"), ctx = cv.getContext("2d");

@@ -10,6 +10,7 @@ Edit the `CONFIG` block (`<script>` near the bottom of `index.html`).
 | `events[0]` | "Your church name here", "Church address, City, Philippines" | Church name, address, map text (`mapQuery`), time |
 | `program` | Sample times | Real times (format `9:30 AM`) |
 | `godparents` | "Ninong name here", "Ninang name here" | Ninong and ninang names, one per line |
+| `#gpAsk` block (HTML) | "Will you be our Ninong / Ninang for baby Avree?" with Yes / Maybe later | Reword if you like. It uses the same reply buttons as the RSVP (`rsvpPhone`, `rsvpMessenger`, `rsvpViber`). Copy always works |
 | `godNote` | Warm message | Change the words if you like |
 | `rsvpNote` | "reply by December 1, 2026" | Real deadline |
 | `rsvpPhone`, `rsvpMessenger`, `rsvpViber` | empty (buttons hidden) | Only if you accept a public contact |
