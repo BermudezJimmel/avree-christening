@@ -524,7 +524,7 @@
       <p class="note" id="gpNote"></p>
       <div class="ask" id="gpAsk">
         <h2 class="title ask-q">Will you be our Ninong / Ninang for baby Avree?</h2>
-        <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure, and "Maybe later" is a fine answer.</p>
+        <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure. If you cannot, we understand.</p>
         <div class="gp-form">
           <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name"></div>
           <fieldset>
@@ -538,7 +538,7 @@
             <legend>My answer</legend>
             <div class="choice">
               <label><input type="radio" name="gpAns" value="yes" checked><span>Yes, I'd be honored</span></label>
-              <label><input type="radio" name="gpAns" value="later"><span>Maybe later</span></label>
+              <label><input type="radio" name="gpAns" value="no"><span>If not, we understand</span></label>
             </div>
           </fieldset>
           <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
@@ -1424,13 +1424,13 @@ function thank() {
   c.hidden = false;
 }
 
-/* ---------- Godparent request: Yes / Maybe later, same reply flow as the RSVP ---------- */
+/* ---------- Godparent request: Yes / decline, same reply flow as the RSVP ---------- */
 const gpSt = $("#gpStatus"), gpf = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
 function gpCompose(name) {
   const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
   return gpf("gpAns") === "yes"
     ? `Hi! This is ${name}. Yes, I'd be honored to be Avree's ${role.toLowerCase()}!`
-    : `Hi! This is ${name}. I'd love to be Avree's ${role.toLowerCase()}. Can I answer you a little later?`;
+    : `Hi! This is ${name}. Thank you for thinking of me. I'm sorry, I can't be Avree's ${role.toLowerCase()}, but I'm sending all my love.`;
 }
 const gpUpdate = () => { $("#gpPreview").textContent = gpCompose($("#gpName").value.trim() || "(your name)"); };
 $("#gpAsk").addEventListener("input", gpUpdate); $("#gpAsk").addEventListener("change", gpUpdate); gpUpdate();
@@ -1441,7 +1441,7 @@ function gpBuild() {
 }
 function gpDone() {
   const c = $("#gpThanks"), yes = gpf("gpAns") === "yes";
-  c.textContent = yes ? `Salamat, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Salamat, ${$("#gpName").value.trim()}. Take your time. We love you.`;
+  c.textContent = yes ? `Salamat, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Salamat, ${$("#gpName").value.trim()}. Thank you for thinking of us. We understand, and we love you.`;
   c.hidden = false;
   if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
 }
