@@ -14,6 +14,7 @@ Edit the `CONFIG` block (`<script>` near the bottom of `index.html`).
 | `godNote` | Warm message | Change the words if you like |
 | `rsvpNote` | "reply by December 1, 2026" | Real deadline |
 | `rsvpPhone`, `rsvpMessenger`, `rsvpViber` | empty (buttons hidden) | Only if you accept a public contact |
+| `SHEET_URL` | **DONE** - set to the Apps Script `/exec` URL; replies are saved to the Google Sheet | Already filled in. Clear it to go back to the copy / text / Messenger / Viber flow. Setup steps are in `JIMAVI/sheets-rsvp/SETUP.md`, kept outside this public repo |
 
 Plain HTML to edit by hand: `<noscript>` block (date, church, deadline, contact line) and the `<meta>` tags in `<head>`. `og:url` and `og:image` already point to https://bermudezjimmel.github.io/avree-christening/.
 

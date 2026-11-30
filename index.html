@@ -272,6 +272,7 @@
   .preview { border-left: 4px solid var(--mango); background: var(--ube-mist); padding: .5rem .85rem; line-height: 1.45; border-radius: 0 .6rem .6rem 0; }
   .form-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; }
   .form-actions .btn[hidden] { display: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .status { min-height: 1.6em; font-weight: 700; color: var(--dahon); }
   .error { color: #A3262A; }
   .thanks { margin-top: 1rem; font-family: var(--display); font-size: 1.4rem; color: var(--ube); }
@@ -526,6 +527,7 @@
         <h2 class="title ask-q">Will you be our Ninong / Ninang for baby Avree?</h2>
         <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure. If you cannot, we understand.</p>
         <div class="gp-form">
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
           <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name"></div>
           <fieldset>
             <legend>I would be Avree's</legend>
@@ -543,6 +545,7 @@
           </fieldset>
           <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
           <div class="form-actions">
+            <button class="btn" type="button" id="gpSheet" hidden>Send my answer</button>
             <button class="btn" type="button" id="gpCopy">Copy my answer</button>
             <button class="btn ghost" type="button" id="gpSms" hidden>Answer by text</button>
             <button class="btn ghost" type="button" id="gpMsgr" hidden>Answer on Messenger</button>
@@ -623,6 +626,7 @@
       <h2 class="title">Will you come?</h2>
       <p class="note" id="rsvpNote"></p>
       <form id="rsvpForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
         <div>
           <label for="name">Your name</label>
           <input type="text" id="name" name="name" autocomplete="name" required>
@@ -731,7 +735,9 @@ const CONFIG = {
   // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
   rsvpMessenger: "",
   // Your Viber number in international format, digits only. Example: 639171234567. Leave empty to hide the Viber button.
-  rsvpViber: ""
+  rsvpViber: "",
+  // Paste the Google Apps Script /exec URL here to save replies to your Google Sheet (see FILL-IN.md). Leave empty to keep the old behaviour.
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbwIn-v72w4hRVQP1nPIeNsas8ebk5JqtRyreeYfZdBnn2bl-M1KpCj92I8EzjVh3w7h/exec"
 };
 /* NOTE: the <meta> link-preview tags in <head> and the <noscript> block are plain HTML.
    Edit them by hand with the same values (see FILL-IN.md). */
@@ -772,7 +778,8 @@ lines($("#gpNote"), CONFIG.godNote, ["you are our chosen godparents"]);
 lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
 lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
 $("#hosts").textContent = CONFIG.hosts;
-if (!CONFIG.rsvpPhone) $("#sendBtn").hidden = true;
+if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
+if (CONFIG.SHEET_URL) $("#sendBtn").textContent = "Send my reply";
 if (!CONFIG.rsvpMessenger) $("#msgrBtn").hidden = true;
 if (!CONFIG.rsvpViber) $("#vbrBtn").hidden = true;
 $("#book").inert = true; $("#book").setAttribute("aria-hidden", "true");
@@ -1404,6 +1411,7 @@ async function sendVia(url, what, ctx) {
 }
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (CONFIG.SHEET_URL) { const t = buildMessage(); if (t) sheetSend({ kind: "rsvp", name: $("#name").value.trim(), answer: isGoing() ? "yes" : "no", guests: isGoing() ? guests : 0, note: $("#msg").value.trim(), hp: form.elements.hp_url.value }, status, $("#sendBtn"), () => { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }); return; }
   if (!CONFIG.rsvpPhone) { const t = buildMessage(); if (t) copy(t); return; }
   const t = composeMessage($("#name").value.trim());
   sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app");
@@ -1416,6 +1424,24 @@ async function copy(text) {
   catch { status.textContent = "Copy didn't work. Please select and copy the reply above."; return; }
   thank();
   if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50);
+}
+/* Save a reply to the Google Sheet. no-cors + text/plain avoids a CORS preflight, so the answer is opaque:
+   only a network failure or timeout counts as an error. The Messenger, Viber and copy buttons stay as backup. */
+async function sheetSend(p, st, btn, ok) {
+  const label = btn.textContent;
+  st.className = "status"; st.textContent = "Sending..."; btn.disabled = true;
+  let good = false;
+  if (navigator.onLine !== false) {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
+    try {
+      await fetch(CONFIG.SHEET_URL, { method: "POST", mode: "no-cors", signal: ac.signal, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ site: "christening", ts: new Date().toISOString(), ...p }) });
+      good = true;
+    } catch {}
+    clearTimeout(tm);
+  }
+  btn.disabled = false;
+  if (good) { st.textContent = "Sent. Thank you!"; ok(); }
+  else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again, or use Copy, Messenger or Viber."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
 setGuests(1);
 function thank() {
@@ -1445,6 +1471,12 @@ function gpDone() {
   c.hidden = false;
   if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
 }
+if (CONFIG.SHEET_URL) { $("#gpSheet").hidden = false; $("#gpCopy").classList.add("ghost"); }
+$("#gpSheet").addEventListener("click", () => {
+  if (!gpBuild()) return;
+  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
+  sheetSend({ kind: "godparent", name: $("#gpName").value.trim(), answer: gpf("gpAns"), guests: "", note: role, hp: document.querySelector("#gpAsk input[name=hp_url]").value }, gpSt, $("#gpSheet"), gpDone);
+});
 const gpCtx = { st: gpSt, build: gpBuild, done: gpDone };
 if (!CONFIG.rsvpPhone) $("#gpSms").hidden = true; else $("#gpSms").hidden = false;
 if (CONFIG.rsvpMessenger) $("#gpMsgr").hidden = false;
