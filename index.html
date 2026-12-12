@@ -185,6 +185,11 @@
   .qr { display: block; width: 11rem; height: auto; margin-top: .75rem; border-radius: .5rem; background: #fff; }
 
   .gift-qr { margin: .5rem auto 0; text-align: center; }
+  .gift-opt { margin-top: .9rem; font-size: .95rem; }
+  .gift-opt summary { cursor: pointer; font-weight: 700; color: var(--ube); min-height: 2.75rem; display: flex; align-items: center; }
+  .gift-opt summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .5rem; border: 2px solid var(--ube); border-radius: 50%; line-height: 1; }
+  .gift-opt[open] summary::before { content: "\2212"; }
+  .gift-opt summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
   .gift-qr img { display: block; margin: 0 auto .5rem; width: auto; max-width: min(100%, 17rem); max-height: 46svh; height: auto; border-radius: 1rem; box-shadow: 0 .4rem 1.2rem rgba(42,27,71,.18); }
   .gift-qr figcaption { font-weight: 700; color: var(--ube); }
   .music-btn { position: fixed; top: max(.6rem, env(safe-area-inset-top, 0px)); right: max(.6rem, env(safe-area-inset-right, 0px)); z-index: 60; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ube); background: rgba(255,255,255,.95); color: var(--ube); cursor: pointer; box-shadow: 0 2px 8px rgba(42,27,71,.25); }
@@ -238,19 +243,28 @@
   .wish .small { margin-top: .3rem; }
 
   /* A request: hold to promise */
-  .pledge { position: relative; overflow: hidden; display: block; width: 100%; max-width: 26rem; min-height: 3.25rem; margin-top: .9rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube); font-weight: 700; padding: .8rem 1.25rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .rules { margin: .7rem 0 .4rem 1.2rem; padding: 0; line-height: 1.5; text-align: left; }
+  .rules li { margin-bottom: .35rem; }
+  .promise { display: flex; align-items: center; gap: .8rem; width: 100%; max-width: 26rem; min-height: 3.25rem; margin: .9rem 0 0; padding: .4rem 1.1rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube-deep); font-weight: 700; cursor: pointer; }
+  .promise input { width: 1.7rem; height: 1.7rem; margin: 0; accent-color: var(--ube); flex: none; }
+  .promise:focus-within { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .nav .btn.locked { opacity: .5; cursor: not-allowed; }
+  #promiseHint { margin-top: .5rem; min-height: 1.6em; }
   .pledge-fill { position: absolute; inset: 0; background: var(--mango); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
   .pledge.holding .pledge-fill { transform: scaleX(1); transition: transform 1s linear; }
   .pledge.done .pledge-fill { transform: scaleX(1); transition: none; }
   .pledge.done { border-color: var(--mango); color: var(--ube-deep); cursor: default; }
   .pledge-text { position: relative; }
-  #pledgeHint { margin-top: .5rem; min-height: 1.6em; }
   .stamp { align-self: flex-start; margin-top: .75rem; font-family: var(--display); font-size: 2rem; line-height: 1.2; color: var(--dahon); border: 3px solid var(--dahon); border-radius: .6rem; padding: .2rem 1rem; rotate: -8deg; }
   #stamp.show { animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes stamp { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
   .ask { margin: 1.1rem 0; padding: 1.1rem; border-radius: 1.25rem; background: rgba(255,255,255,.75); border: 2px dashed var(--mango); text-align: center; }
   .ask-q { font-size: 1.6rem; margin-bottom: .4rem; }
   .gp-form { display: grid; gap: .9rem; text-align: left; margin-top: .8rem; }
+  .gp-form[hidden], .thank-card[hidden], #gpBday[hidden] { display: none; }
+  .gp-choices { display: grid; gap: .6rem; margin-top: .7rem; }
+  .gp-title { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--ube); }
+  #gpBday { margin-top: .8rem; display: grid; gap: .6rem; justify-items: center; }
   .gp-form fieldset { border: 0; padding: 0; margin: 0; }
   .gp-form legend { font-weight: 700; margin-bottom: .35rem; }
   .gp-form .btn[hidden] { display: none; }
@@ -276,7 +290,7 @@
   .step { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ube); background: var(--white); color: var(--ube); font-size: 1.4rem; font-weight: 700; line-height: 1; display: grid; place-items: center; padding: 0; transition: background-color .15s; }
   .step:hover { background-color: var(--ube-mist); }
   .step:disabled { opacity: .35; cursor: default; }
-  #guestsOut { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.8rem; color: var(--ube); }
+  #gpGuestsOut { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.8rem; color: var(--ube); }
   .preview { border-left: 4px solid var(--mango); background: var(--ube-mist); padding: .5rem .85rem; line-height: 1.45; border-radius: 0 .6rem .6rem 0; }
   .form-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; }
   .form-actions .btn[hidden] { display: none; }
@@ -547,9 +561,14 @@
       <div class="ask" id="gpAsk">
         <h2 class="title ask-q">Will you be our Ninong / Ninang for baby Avree?</h2>
         <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure. If you cannot, we understand.</p>
-        <div class="gp-form">
+        <div class="gp-choices">
+          <button class="btn" type="button" id="gpYes" aria-controls="gpForm" aria-expanded="false">Yes, I'd be honored</button>
+          <button class="btn ghost" type="button" id="gpNo" aria-controls="gpForm" aria-expanded="false">If not, we understand</button>
+        </div>
+        <form class="gp-form" id="gpForm" hidden novalidate>
           <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-          <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name"></div>
+          <h3 class="gp-title" id="gpTitle" tabindex="-1"></h3>
+          <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name" maxlength="80"></div>
           <fieldset>
             <legend>I would be Avree's</legend>
             <div class="choice">
@@ -557,22 +576,26 @@
               <label><input type="radio" name="gpRole" value="ninang"><span>Ninang</span></label>
             </div>
           </fieldset>
-          <fieldset>
-            <legend>My answer</legend>
-            <div class="choice">
-              <label><input type="radio" name="gpAns" value="yes" checked><span>Yes, I'd be honored</span></label>
-              <label><input type="radio" name="gpAns" value="no"><span>If not, we understand</span></label>
+          <div id="gpGuestsRow">
+            <span class="lbl" id="gpGuestsLbl">How many people are coming, including you?</span>
+            <div class="stepper" role="group" aria-labelledby="gpGuestsLbl">
+              <button class="step" id="gpMinus" type="button" aria-label="One less person">&minus;</button>
+              <output id="gpGuestsOut" aria-live="polite">1</output>
+              <button class="step" id="gpPlus" type="button" aria-label="One more person">+</button>
             </div>
-          </fieldset>
-          <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
+          </div>
+          <div id="gpNoteRow"><label for="gpMsg">A note for Avree (optional)</label><textarea id="gpMsg" rows="2" maxlength="200"></textarea></div>
           <div class="form-actions">
-            <button class="btn" type="button" id="gpSheet" hidden>Send my answer</button>
-            <button class="btn ghost" type="button" id="gpSms" hidden>Answer by text</button>
-            <button class="btn ghost" type="button" id="gpMsgr" hidden>Answer on Messenger</button>
-            <button class="btn ghost" type="button" id="gpVbr" hidden>Answer on Viber</button>
+            <button class="btn" type="submit" id="gpSend">Send my answer</button>
           </div>
           <p class="status" id="gpStatus" role="status"></p>
-          <p class="thank-card" id="gpThanks" role="status" hidden></p>
+        </form>
+        <div class="thank-card" id="gpThanks" role="status" tabindex="-1" hidden>
+          <p id="gpThanksText"></p>
+          <div id="gpBday" hidden>
+            <p>You can still come to the birthday party if you want.</p>
+            <a class="btn" href="https://bermudezjimmel.github.io/avree-birthday/">See the birthday invitation</a>
+          </div>
         </div>
       </div>
     </div>
@@ -625,12 +648,19 @@
   <!-- Gifts -->
   <section class="page p-white" id="pgGifts" data-title="Gifts" aria-label="Gifts">
     <div class="page-inner">
-      <h2 class="title">A gift for Avree</h2>
-      <p class="note">Your love is the best gift. If you wish to give a monetary gift, you can send it here.</p>
-      <figure class="gift-qr">
-        <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for a monetary gift to Jimmel Bermudez" decoding="async">
-        <figcaption>Scan with your banking app</figcaption>
-      </figure>
+            <h2 class="title">A gift for Avree</h2>
+      <p class="note" style="margin-bottom:.9rem">Your presence is the best gift we could ask for. If you would like to give something for Avree, here are some ideas.</p>
+      <article class="event">
+        <h3>Gift ideas</h3>
+        <p>A small toy, a book, or some clothes for Avree is always welcome. You can hand it to us at the christening.</p>
+      </article>
+      <details class="gift-opt">
+        <summary>If you prefer, you can send a gift online</summary>
+        <figure class="gift-qr">
+          <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for an online gift to Jimmel Bermudez" decoding="async" loading="lazy">
+          <figcaption>Scan with your banking app</figcaption>
+        </figure>
+      </details>
     </div>
   </section>
 
@@ -638,58 +668,14 @@
   <section class="page p-mist" id="pgRequest" data-title="A request" aria-label="A request">
     <div class="page-inner">
       <h2 class="title">A request for Avree's health</h2>
-      <p class="note" id="ruleNote"></p>
-      <button class="pledge" id="pledge" type="button" aria-pressed="false">
-        <span class="pledge-fill"></span>
-        <span class="pledge-text" id="pledgeText">Press and hold to promise</span>
-      </button>
-      <p class="small" id="pledgeHint" aria-live="polite">Hold the button to promise you won't kiss Avree.</p>
-      <p class="stamp" id="stamp" hidden>Promised!</p>
-    </div>
-  </section>
-
-  <!-- 8 Reply -->
-  <section class="page p-white" id="pgReply" data-title="Reply" aria-label="Reply">
-    <div class="page-inner">
-      <h2 class="title">Will you come?</h2>
-      <p class="note" id="rsvpNote"></p>
-      <form id="rsvpForm" novalidate>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-        <div>
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-        </div>
-        <fieldset>
-          <legend>Can you make it?</legend>
-          <div class="choice">
-            <label><input type="radio" name="going" value="yes" checked><span>Yes, we'll be there</span></label>
-            <label><input type="radio" name="going" value="no"><span>Sorry, we can't</span></label>
-          </div>
-        </fieldset>
-        <div id="guestsRow">
-          <span class="lbl" id="guestsLbl">How many people are coming, including you?</span>
-          <div class="stepper" role="group" aria-labelledby="guestsLbl">
-            <button class="step" id="minus" type="button" aria-label="One less person">&minus;</button>
-            <output id="guestsOut" aria-live="polite">1</output>
-            <button class="step" id="plus" type="button" aria-label="One more person">+</button>
-          </div>
-        </div>
-        <div>
-          <label for="msg">Message for Avree (optional)</label>
-          <textarea id="msg" name="msg" rows="2"></textarea>
-        </div>
-        <div class="preview">
-          <p class="lbl">Your reply will say</p>
-          <p id="preview"></p>
-        </div>
-        <div class="form-actions">
-          <button class="btn" type="submit" id="sendBtn">Send my reply by text</button>
-          <button class="btn ghost" type="button" id="msgrBtn" hidden>Reply on Messenger</button>
-          <button class="btn ghost" type="button" id="vbrBtn" hidden>Reply on Viber</button>
-        </div>
-        <p class="status" id="status" role="status"></p>
-        <p class="thank-card" id="thankCard" role="status" hidden></p>
-      </form>
+      <p class="note">Avree is still very small, and her body is still growing strong. Please help us keep her well.</p>
+      <ul class="rules">
+        <li>Please stay home if you have a fever, cough or colds.</li>
+        <li>Please wash or sanitize your hands before you hold Avree.</li>
+        <li>Please, no kisses on the baby. Smiles, waves and hellos are very welcome.</li>
+      </ul>
+      <label class="promise" for="promiseChk"><input type="checkbox" id="promiseChk" aria-describedby="promiseHint"><span>I promise</span></label>
+      <p class="small" id="promiseHint" aria-live="polite">Please tick the box to go to the next page.</p>
       <p class="thanks">Thank you so much!</p>
       <p class="hosts" id="hosts"></p>
     </div>
@@ -763,7 +749,7 @@ const CONFIG = {
   start: "2027-01-16T10:00:00+08:00",
   hosts: "With love, Jim & Angela Bermudez",
   welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her christening. Please join us for the blessing at church.",
-  godNote: "Ninong and ninang, of all the people we love, we chose you to guide our baby girl. Thank you for saying yes. Your place is beside us at the altar.",
+  godNote: "Ninong and ninang, of all the people we love, we chose you to guide our baby girl.",
   events: [
     { title: "Christening", time: "10:00 AM", place: "Santa Krus Parish", address: "Diocese of Novaliches", mapQuery: "Santa Krus Parish, Diocese of Novaliches",
       mapUrl: "https://maps.app.goo.gl/3WmakFAShv5BtNgM7",
@@ -775,14 +761,6 @@ const CONFIG = {
     { time: "9:30 AM",  text: "Guests arrive at the church" },
     { time: "10:00 AM", text: "Christening ceremony" }
   ],
-  ruleNote: "Avree is still very small, and her immune system is still growing. Please do not kiss her. Smiles, waves, and hellos are very welcome. If you have a cough or cold, we kindly ask that you keep a little distance. Thank you for loving her gently.",
-  rsvpNote: "Please reply soon so we can prepare enough seats.",
-  // Your mobile number in international format, digits only. Example: 639171234567. Leave empty to hide "Send by text".
-  rsvpPhone: "",
-  // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
-  rsvpMessenger: "",
-  // Your Viber number in international format, digits only. Example: 639171234567. Leave empty to hide the Viber button.
-  rsvpViber: "",
   // Paste the Google Apps Script /exec URL here to save replies to your Google Sheet (see FILL-IN.md). Leave empty to keep the old behaviour.
   SHEET_URL: "https://script.google.com/macros/s/AKfycbwIn-v72w4hRVQP1nPIeNsas8ebk5JqtRyreeYfZdBnn2bl-M1KpCj92I8EzjVh3w7h/exec"
 };
@@ -822,13 +800,7 @@ $("#sdDate").textContent = part({ month: "long", day: "numeric" });
 $("#sdYear").textContent = part({ year: "numeric" });
 $("#sdTime").textContent = `The christening starts at ${CONFIG.events[0].time}`;
 lines($("#gpNote"), CONFIG.godNote, ["you are our chosen godparents"]);
-lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
-lines($("#rsvpNote"), CONFIG.rsvpNote);
 $("#hosts").textContent = CONFIG.hosts;
-if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
-if (CONFIG.SHEET_URL) $("#sendBtn").textContent = "Send my reply";
-if (!CONFIG.rsvpMessenger) $("#msgrBtn").hidden = true;
-if (!CONFIG.rsvpViber) $("#vbrBtn").hidden = true;
 $("#book").inert = true; $("#book").setAttribute("aria-hidden", "true");
 $(".nav").inert = true;
 
@@ -1026,6 +998,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => e
 document.querySelectorAll(".event, .timeline li, .gp, .scratch, .count-wrap, .form-actions, .preview").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--rd", ((i % 3) * .08) + "s"); });
 const curtain = $("#curtain"), gateCard = $("#gateCard"), dotsEl = $("#dots");
 let current = 0, busy = true, opened = false, navigated = false;
+const promiseChk = $("#promiseChk"), promiseHint = $("#promiseHint"), reqIdx = pages.findIndex(p => p.id === "pgRequest");
 const TURN = reduceMotion ? 0 : 300;
 
 pages.forEach((p, i) => {
@@ -1039,6 +1012,9 @@ function updateNav() {
   document.documentElement.style.setProperty("--prog", ((current + 1) / pages.length).toFixed(3));
   $("#backBtn").disabled = current === 0;
   $("#nextBtn").disabled = current === pages.length - 1;
+  const locked = current === reqIdx && !promiseChk.checked && current < pages.length - 1;
+  $("#nextBtn").setAttribute("aria-disabled", locked ? "true" : "false");
+  $("#nextBtn").classList.toggle("locked", locked);
   [...dotsEl.children].forEach((d, i) => d.setAttribute("aria-current", i === current ? "true" : "false"));
   $("#count").textContent = `${pages[current].dataset.title} (${current + 1} of ${pages.length})`;
 }
@@ -1077,8 +1053,20 @@ function show(i) {
   updateNav();
   updateCue();
 }
+/* Nobody gets past the health request until "I promise" is ticked (Next, swipe, keys, dots, history). */
+function gateBlocks(i) {
+  if (promiseChk.checked || i <= reqIdx || current > reqIdx) return false;
+  return true;
+}
 function go(i, fromHistory) {
   if (busy || !opened || i === current || i < 0 || i >= pages.length) return;
+  if (gateBlocks(i)) {
+    if (current !== reqIdx) { i = reqIdx; if (i === current) return; }
+    else {
+      promiseHint.className = "small error"; promiseHint.textContent = "Please tick \u201cI promise\u201d first. It keeps Avree safe.";
+      promiseChk.focus({ preventScroll: true }); buzz(30); return;
+    }
+  }
   busy = true; navigated = true;
   $("#nextBtn").classList.remove("nudge");
   $("#book").style.setProperty("--dir", i > current ? 1 : -1);
@@ -1105,7 +1093,7 @@ addEventListener("keydown", (e) => {
 let tx = 0, ty = 0;
 addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener("touchend", (e) => {
-  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .pledge, .curtain")) return;
+  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .promise, .curtain")) return;
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
   if (Math.abs(dx) > 60 && Math.abs(dy) < 70) go(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
@@ -1372,41 +1360,13 @@ if (!reduceMotion) {
   document.addEventListener("visibilitychange", () => { amb.classList.toggle("paused", document.hidden); curtain.classList.toggle("paused", document.hidden); });
 }
 
-/* ---------- A request: press and hold to promise ---------- */
-const pledge = $("#pledge");
-let holdTimer = null, promised = false;
-function confirmPledge() {
-  if (promised) return;
-  promised = true;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  pledge.classList.add("done");
-  pledge.setAttribute("aria-pressed", "true");
-  $("#pledgeText").textContent = "You promised. Thank you!";
-  $("#pledgeHint").textContent = "";
-  const s = $("#stamp"); s.hidden = false; s.classList.add("show");
-  const r = pledge.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top, 40);
-  buzz([15, 30, 15]);
-}
-pledge.addEventListener("pointerdown", (e) => {
-  if (promised) return;
-  if (pledge.setPointerCapture) pledge.setPointerCapture(e.pointerId);
-  pledge.classList.add("holding");
-  $("#pledgeHint").textContent = "Keep holding...";
-  holdTimer = setTimeout(confirmPledge, 1000);
+/* ---------- A request: tick "I promise" before the next page ---------- */
+promiseChk.addEventListener("change", () => {
+  promiseHint.className = "small";
+  promiseHint.textContent = promiseChk.checked ? "Thank you for taking care of Avree." : "Please tick the box to go to the next page.";
+  updateNav();
+  if (promiseChk.checked) { const r = promiseChk.getBoundingClientRect(); burst(r.left + 20, r.top, 24); buzz([15, 30, 15]); }
 });
-function cancelHold() {
-  if (promised || !pledge.classList.contains("holding")) return;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  $("#pledgeHint").textContent = "Hold a little longer to promise.";
-}
-pledge.addEventListener("pointerup", cancelHold);
-pledge.addEventListener("pointercancel", cancelHold);
-pledge.addEventListener("pointerleave", cancelHold);
-pledge.addEventListener("contextmenu", (e) => e.preventDefault());
-pledge.addEventListener("click", (e) => { if (e.detail === 0) confirmPledge(); }); // keyboard (Enter or Space)
 
 /* ---------- Add to Apple or Outlook calendar (.ics) ---------- */
 document.addEventListener("click", (e) => {
@@ -1425,79 +1385,9 @@ document.addEventListener("click", (e) => {
   burst(e.clientX, e.clientY, 24);
 });
 
-/* ---------- RSVP ---------- */
-const form = $("#rsvpForm"), status = $("#status");
-let guests = 1;
-function setGuests(n) {
-  guests = Math.min(20, Math.max(1, n));
-  $("#guestsOut").textContent = guests;
-  $("#minus").disabled = guests === 1;
-  $("#plus").disabled = guests === 20;
-  updatePreview();
-}
-$("#minus").addEventListener("click", () => { setGuests(guests - 1); buzz(8); });
-$("#plus").addEventListener("click", () => { setGuests(guests + 1); buzz(8); });
-const isGoing = () => form.elements.going.value === "yes";
-function composeMessage(name) {
-  const when = fmtDate.format(start);
-  let t = isGoing()
-    ? `Hi! This is ${name}. We will be at Avree's christening on ${when}. Number of guests: ${guests}.`
-    : `Hi! This is ${name}. Sorry, we can't make it to Avree's christening on ${when}, but we are sending our love.`;
-  const m = $("#msg").value.trim();
-  if (m) t += ` Message: ${m}`;
-  return t;
-}
-function updatePreview() { $("#preview").textContent = composeMessage($("#name").value.trim() || "(your name)"); }
-form.addEventListener("input", updatePreview);
-form.addEventListener("change", () => { $("#guestsRow").hidden = !isGoing(); updatePreview(); });
-function buildMessage() {
-  const name = $("#name").value.trim();
-  if (!name) { status.className = "status error"; status.textContent = "Please enter your name first."; $("#name").focus(); return null; }
-  status.className = "status";
-  return composeMessage(name);
-}
-/* Open an app link. Thank the guest only after a real copy or after the page really lost focus
-   (the app opened). A silent failure (blocked sms: or viber:) shows a hint and no thank-you. */
-async function sendVia(url, what, ctx) {
-  const status = ctx ? ctx.st : $("#status");
-  const text = ctx ? ctx.build() : buildMessage(); if (!text) return;
-  let copied = false, left = false;
-  try { await navigator.clipboard.writeText(text); copied = true; } catch {}
-  const mark = () => { left = true; };
-  addEventListener("pagehide", mark); addEventListener("blur", mark);
-  const vis = () => { if (document.hidden) left = true; };
-  document.addEventListener("visibilitychange", vis);
-  location.href = url;
-  status.textContent = `Opening ${what}...` + (copied ? " Your reply is copied too. Paste it if it does not appear." : "");
-  setTimeout(() => {
-    removeEventListener("pagehide", mark); removeEventListener("blur", mark);
-    document.removeEventListener("visibilitychange", vis);
-    if (left || copied) {
-      status.textContent = left ? `Press send in ${what} to finish your reply.` + (copied ? " (Reply copied too.)" : "") : `Could not open ${what}. Your reply is copied. Paste it into a message to us.`;
-      if (ctx) ctx.done(); else { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }
-    } else {
-      status.className = "status error";
-      status.textContent = `Could not open ${what}. Please select the reply above and send it to us yourself.`;
-    }
-  }, 1500);
-}
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (CONFIG.SHEET_URL) { const t = buildMessage(); if (t) sheetSend({ kind: "rsvp", name: $("#name").value.trim(), answer: isGoing() ? "yes" : "no", guests: isGoing() ? guests : 0, note: $("#msg").value.trim(), hp: form.elements.hp_url.value }, status, $("#sendBtn"), () => { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }); return; }
-  if (!CONFIG.rsvpPhone) { const t = buildMessage(); if (t) copy(t); return; }
-  const t = composeMessage($("#name").value.trim());
-  sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app");
-});
-$("#msgrBtn").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger"));
-$("#vbrBtn").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber"));
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
-  catch { status.textContent = "Copy didn't work. Please select and copy the reply above."; return; }
-  thank();
-  if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50);
-}
+/* ---------- Godparent answer: one clean row in the Sheet (kind=godparent), same Code.gs format ---------- */
 /* Save a reply to the Google Sheet. no-cors + text/plain avoids a CORS preflight, so the answer is opaque:
-   only a network failure or timeout counts as an error. The Messenger, Viber and copy buttons stay as backup. */
+   only a network failure or timeout counts as an error. */
 async function sheetSend(p, st, btn, ok) {
   const label = btn.textContent;
   st.className = "status"; st.textContent = "Sending..."; btn.disabled = true;
@@ -1511,50 +1401,51 @@ async function sheetSend(p, st, btn, ok) {
     clearTimeout(tm);
   }
   btn.disabled = false;
-  if (good) { st.textContent = "Sent. Thank you!"; ok(); }
-  else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again, or use Copy, Messenger or Viber."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
+  if (good) { st.textContent = ""; ok(); }
+  else { st.className = "status error"; st.textContent = "We could not send that just now. Please check your internet and tap the button to try again."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
-setGuests(1);
-function thank() {
-  const c = $("#thankCard");
-  c.textContent = isGoing() ? `Thank you, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Thank you, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
-  c.hidden = false;
+const gpForm = $("#gpForm"), gpSt = $("#gpStatus");
+let gpAns = "yes", gpGuests = 1, gpSent = false;
+function gpSetGuests(n) {
+  gpGuests = Math.min(20, Math.max(1, n));
+  $("#gpGuestsOut").textContent = gpGuests;
+  $("#gpMinus").disabled = gpGuests === 1;
+  $("#gpPlus").disabled = gpGuests === 20;
 }
-
-/* ---------- Godparent request: Yes / decline, same reply flow as the RSVP ---------- */
-const gpSt = $("#gpStatus"), gpf = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
-function gpCompose(name) {
-  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
-  return gpf("gpAns") === "yes"
-    ? `Hi! This is ${name}. Yes, I'd be honored to be Avree's ${role.toLowerCase()}!`
-    : `Hi! This is ${name}. Thank you for thinking of me. I'm sorry, I can't be Avree's ${role.toLowerCase()}, but I'm sending all my love.`;
+$("#gpMinus").addEventListener("click", () => { gpSetGuests(gpGuests - 1); buzz(8); });
+$("#gpPlus").addEventListener("click", () => { gpSetGuests(gpGuests + 1); buzz(8); });
+gpSetGuests(1);
+function gpOpen(ans) {
+  if (gpSent) return;
+  gpAns = ans;
+  const yes = ans === "yes";
+  $("#gpYes").classList.toggle("ghost", !yes); $("#gpNo").classList.toggle("ghost", yes);
+  $("#gpYes").setAttribute("aria-expanded", String(yes)); $("#gpNo").setAttribute("aria-expanded", String(!yes));
+  $("#gpTitle").textContent = yes ? "Thank you! Tell us a little more." : "We understand. Please tell us your name.";
+  $("#gpGuestsRow").hidden = !yes; $("#gpNoteRow").hidden = !yes;
+  gpSt.className = "status"; gpSt.textContent = "";
+  gpForm.hidden = false;
+  $("#gpTitle").focus({ preventScroll: false });
 }
-const gpUpdate = () => { $("#gpPreview").textContent = gpCompose($("#gpName").value.trim() || "(your name)"); };
-$("#gpAsk").addEventListener("input", gpUpdate); $("#gpAsk").addEventListener("change", gpUpdate); gpUpdate();
-function gpBuild() {
-  const n = $("#gpName").value.trim();
-  if (!n) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return null; }
-  gpSt.className = "status"; return gpCompose(n);
-}
-function gpDone() {
-  const c = $("#gpThanks"), yes = gpf("gpAns") === "yes";
-  c.textContent = yes ? `Thank you, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Thank you, ${$("#gpName").value.trim()}. Thank you for thinking of us. We understand, and we love you.`;
-  c.hidden = false;
-  if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
-}
-if (CONFIG.SHEET_URL) { $("#gpSheet").hidden = false; }
-$("#gpSheet").addEventListener("click", () => {
-  if (!gpBuild()) return;
-  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
-  sheetSend({ kind: "godparent", name: $("#gpName").value.trim(), answer: gpf("gpAns"), guests: "", note: role, hp: document.querySelector("#gpAsk input[name=hp_url]").value }, gpSt, $("#gpSheet"), gpDone);
+$("#gpYes").addEventListener("click", () => gpOpen("yes"));
+$("#gpNo").addEventListener("click", () => gpOpen("no"));
+gpForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#gpName").value.trim();
+  if (!name) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return; }
+  const yes = gpAns === "yes";
+  const role = gpForm.elements.gpRole.value === "ninong" ? "Ninong" : "Ninang";
+  const msg = yes ? $("#gpMsg").value.trim() : "";
+  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: role + (msg ? ": " + msg : ""), hp: gpForm.elements.hp_url.value };
+  sheetSend(payload, gpSt, $("#gpSend"), () => {
+    gpSent = true;
+    gpForm.hidden = true; $("#gpYes").disabled = true; $("#gpNo").disabled = true;
+    $("#gpThanksText").textContent = yes ? `Thank you, ${name}! You made our hearts so happy.` : `Thank you, ${name}. Thank you for thinking of us. We understand, and we love you.`;
+    $("#gpBday").hidden = yes;
+    $("#gpThanks").hidden = false; $("#gpThanks").focus({ preventScroll: false });
+    if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
+  });
 });
-const gpCtx = { st: gpSt, build: gpBuild, done: gpDone };
-if (!CONFIG.rsvpPhone) $("#gpSms").hidden = true; else $("#gpSms").hidden = false;
-if (CONFIG.rsvpMessenger) $("#gpMsgr").hidden = false;
-if (CONFIG.rsvpViber) $("#gpVbr").hidden = false;
-$("#gpSms").addEventListener("click", () => { const t = gpBuild(); if (t) sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app", gpCtx); });
-$("#gpMsgr").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger", gpCtx));
-$("#gpVbr").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber", gpCtx));
 
 /* ---------- Confetti ---------- */
 const cv = $("#confetti"), ctx = cv.getContext("2d");
