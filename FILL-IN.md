@@ -9,7 +9,7 @@ Edit the `CONFIG` block (`<script>` near the bottom of `index.html`).
 | `start` | **DONE** - `2027-01-16T10:00:00+08:00` (Saturday, January 16, 2027, 10:00 AM, Philippine time) | Change here to move the date or time. The countdown, calendar buttons and reply text follow it |
 | `events[0]` | **DONE** - Santa Krus Parish, Diocese of Novaliches, `time: "10:00 AM"`. `mapUrl` = https://maps.app.goo.gl/3WmakFAShv5BtNgM7. `note` = parking note (park at SM Caloocan). `walkUrl` = https://maps.app.goo.gl/eXvovzK2LuduwatG7 ("Walking guide from SM Caloocan" button) | Edit these fields to change the place, note or links |
 | `program` | **DONE** - 9:30 AM guests arrive, 10:00 AM ceremony | Real times (format `9:30 AM`) |
-| Music | **DONE** - YouTube video id `-K40fnHrekY` (`MUSIC_ID` in the script). Loops. Starts when the guest opens the curtain. Small mute button top right. If YouTube is blocked, the page works without music | Change `MUSIC_ID` for another video |
+| Music | **DONE** - YouTube video id `TCp-0kOHij8` (`MUSIC_ID` in the script). Loops. Starts when the guest opens the curtain. Small mute button top right. If YouTube is blocked, the page works without music | Change `MUSIC_ID` for another video |
 | Gifts page | **DONE** - `images/gift-qr.png` (QR card only) with the line "Scan with your banking app" | Replace the PNG to change the QR. The repo is public, so the account name on the QR is public |
 | `#gpAsk` block (HTML) | "Will you be our Ninong / Ninang for baby Avree?" with Yes / "If not, we understand" | Reword if you like. It uses the same reply buttons as the RSVP (`rsvpPhone`, `rsvpMessenger`, `rsvpViber`). Copy my answer always works |
 | `godNote` | Warm message | Change the words if you like |
