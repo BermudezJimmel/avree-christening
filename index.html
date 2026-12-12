@@ -264,6 +264,9 @@
   .gp-form { display: grid; gap: .9rem; text-align: left; margin-top: .8rem; }
   .gp-form[hidden], .thank-card[hidden], #gpBday[hidden] { display: none; }
   .gp-choices { display: grid; gap: .6rem; margin-top: .7rem; }
+  .linkbtn { display: block; margin: .7rem auto 0; min-height: 2.75rem; padding: .3rem .8rem; border: 0; background: none; color: var(--ube); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .linkbtn[hidden] { display: none; }
+  .linkbtn:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
   .gp-title { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--ube); }
   #gpBday { margin-top: .8rem; display: grid; gap: .8rem; justify-items: center; text-align: center; }
   #gpBday p { font-size: 1.15rem; margin: 0; }
@@ -567,6 +570,7 @@
           <button class="btn" type="button" id="gpYes" aria-controls="gpForm" aria-expanded="false">Yes, I'd be honored</button>
           <button class="btn ghost" type="button" id="gpNo" aria-controls="gpForm" aria-expanded="false">If not, we understand</button>
         </div>
+        <button class="linkbtn" type="button" id="gpChange" hidden>Change my mind</button>
         <div class="thank-card" id="gpBday" role="status" hidden>
           <p>You can still come to the birthday party if you want.</p>
           <a class="btn" id="gpBdayLink" href="https://bermudezjimmel.github.io/avree-birthday/">Go to the birthday invitation</a>
@@ -1410,7 +1414,7 @@ async function sheetSend(p, st, btn, ok) {
   else { st.className = "status error"; st.textContent = "We could not send that just now. Please check your internet and tap the button to try again."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
 const gpForm = $("#gpForm"), gpSt = $("#gpStatus");
-let gpAns = "yes", gpGuests = 1, gpSent = false;
+let gpAns = "yes", gpGuests = 1, gpSent = false, gpChanged = false;
 function gpSetGuests(n) {
   gpGuests = Math.min(20, Math.max(1, n));
   $("#gpGuestsOut").textContent = gpGuests;
@@ -1432,9 +1436,20 @@ function gpOpen(ans) {
   $("#gpBday").hidden = yes;
   endedNo = !yes; updateNav();   // "no" ends the slides for this guest; "yes" carries on
   gpSt.className = "status"; gpSt.textContent = "";
-  gpForm.hidden = false;
+  gpForm.hidden = false; $("#gpChange").hidden = false;
   $("#gpTitle").focus({ preventScroll: false });
 }
+/* "Change my mind": back to the first choice. A new send adds a new row; the note says it was changed. */
+$("#gpChange").addEventListener("click", () => {
+  if (gpSent) gpChanged = true;
+  gpSent = false; endedNo = false;
+  gpForm.hidden = true; $("#gpBday").hidden = true; $("#gpThanks").hidden = true; $("#gpChange").hidden = true;
+  $("#gpYes").disabled = false; $("#gpNo").disabled = false;
+  $("#gpYes").classList.remove("ghost"); $("#gpNo").classList.add("ghost");
+  $("#gpYes").setAttribute("aria-expanded", "false"); $("#gpNo").setAttribute("aria-expanded", "false");
+  gpSt.className = "status"; gpSt.textContent = ""; $("#gpSend").textContent = "Send my answer";
+  updateNav(); $("#gpYes").focus();
+});
 $("#gpYes").addEventListener("click", () => gpOpen("yes"));
 $("#gpNo").addEventListener("click", () => gpOpen("no"));
 gpForm.addEventListener("submit", (e) => {
@@ -1445,7 +1460,7 @@ gpForm.addEventListener("submit", (e) => {
   if (!name) name = "(no name given)";   // Code.gs needs a name; a "no" may stay anonymous
   const role = gpForm.elements.gpRole.value === "ninong" ? "Ninong" : "Ninang";
   const msg = yes ? $("#gpMsg").value.trim() : "";
-  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: yes ? role + (msg ? ": " + msg : "") : "", hp: gpForm.elements.hp_url.value };
+  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: ((gpChanged ? "Changed my mind. " : "") + (yes ? role + (msg ? ": " + msg : "") : "")).trim(), hp: gpForm.elements.hp_url.value };
   sheetSend(payload, gpSt, $("#gpSend"), () => {
     gpSent = true;
     gpForm.hidden = true; $("#gpYes").disabled = true; $("#gpNo").disabled = true;
