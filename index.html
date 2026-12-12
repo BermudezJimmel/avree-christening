@@ -123,6 +123,15 @@
   .photo-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem; cursor: pointer; font-size: .95rem; }
   .photo:focus-within { outline: 3px solid var(--mango); outline-offset: 3px; }
   .welcome h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, min(20vw, 11svh), 8rem); line-height: .9; }
+  .welcome .join { position: relative; display: block; width: fit-content; max-width: 100%; margin: 0 auto .35rem; padding: 0 1.1rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 8.4vw, 2.7rem); line-height: 1.08; letter-spacing: .01em; text-wrap: balance;
+    background: linear-gradient(100deg, #8F5800 0%, #B0285A 45%, #9A6200 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: .6px #A0405F;
+    filter: drop-shadow(0 0 .4rem rgba(227,179,65,.6)) drop-shadow(0 1px 0 rgba(255,255,255,.8)); }
+  .welcome .join::before, .welcome .join::after { content: ""; position: absolute; width: .7em; height: .7em; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); -webkit-text-fill-color: initial; animation: twinkle 1.8s ease-in-out infinite alternate; }
+  .welcome .join::before { left: -.1rem; top: -.15em; }
+  .welcome .join::after { right: -.1rem; bottom: -.1em; width: .5em; height: .5em; animation-delay: -.9s; }
+  .page.in .welcome .join { animation: joinIn .9s cubic-bezier(.2,1.3,.4,1) .1s both, joinShine 7s ease-in-out 1.2s infinite alternate; }
+  @keyframes joinIn { from { opacity: 0; transform: translateY(.6rem) scale(.82); letter-spacing: .12em; } }
+  @keyframes joinShine { to { background-position: 100% 0; } }
   .welcome .surname { font-family: var(--display); font-size: clamp(1.4rem, 6vw, 2.2rem); color: var(--ube-deep); }
   .play-hint { margin: .6rem 0 0; font-size: .95rem; min-height: 1.6em; }
   .sky { position: relative; height: clamp(8rem, 22svh, 12rem); margin-top: .25rem; }
@@ -185,6 +194,11 @@
   .qr { display: block; width: 11rem; height: auto; margin-top: .75rem; border-radius: .5rem; background: #fff; }
 
   .gift-qr { margin: .5rem auto 0; text-align: center; }
+  .gift-opt { margin-top: .9rem; font-size: .95rem; }
+  .gift-opt summary { cursor: pointer; font-weight: 700; color: var(--ube); min-height: 2.75rem; display: flex; align-items: center; }
+  .gift-opt summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .5rem; border: 2px solid var(--ube); border-radius: 50%; line-height: 1; }
+  .gift-opt[open] summary::before { content: "\2212"; }
+  .gift-opt summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
   .gift-qr img { display: block; margin: 0 auto .5rem; width: auto; max-width: min(100%, 17rem); max-height: 46svh; height: auto; border-radius: 1rem; box-shadow: 0 .4rem 1.2rem rgba(42,27,71,.18); }
   .gift-qr figcaption { font-weight: 700; color: var(--ube); }
   .music-btn { position: fixed; top: max(.6rem, env(safe-area-inset-top, 0px)); right: max(.6rem, env(safe-area-inset-right, 0px)); z-index: 60; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ube); background: rgba(255,255,255,.95); color: var(--ube); cursor: pointer; box-shadow: 0 2px 8px rgba(42,27,71,.25); }
@@ -238,19 +252,32 @@
   .wish .small { margin-top: .3rem; }
 
   /* A request: hold to promise */
-  .pledge { position: relative; overflow: hidden; display: block; width: 100%; max-width: 26rem; min-height: 3.25rem; margin-top: .9rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube); font-weight: 700; padding: .8rem 1.25rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .rules { margin: .7rem 0 .4rem 1.2rem; padding: 0; line-height: 1.5; text-align: left; }
+  .rules li { margin-bottom: .35rem; }
+  .promise-btn { display: block; width: 100%; max-width: 26rem; margin-top: .9rem; }
+  .promise-btn[aria-pressed="true"] { background: var(--ube); color: var(--white); cursor: default; transform: none; }
+  .nav .btn[hidden] { display: none; }
+  .nav .btn.locked { opacity: .5; cursor: not-allowed; }
+  #promiseHint { margin-top: .5rem; min-height: 1.6em; }
   .pledge-fill { position: absolute; inset: 0; background: var(--mango); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
   .pledge.holding .pledge-fill { transform: scaleX(1); transition: transform 1s linear; }
   .pledge.done .pledge-fill { transform: scaleX(1); transition: none; }
   .pledge.done { border-color: var(--mango); color: var(--ube-deep); cursor: default; }
   .pledge-text { position: relative; }
-  #pledgeHint { margin-top: .5rem; min-height: 1.6em; }
   .stamp { align-self: flex-start; margin-top: .75rem; font-family: var(--display); font-size: 2rem; line-height: 1.2; color: var(--dahon); border: 3px solid var(--dahon); border-radius: .6rem; padding: .2rem 1rem; rotate: -8deg; }
   #stamp.show { animation: stamp .45s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes stamp { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: none; } }
   .ask { margin: 1.1rem 0; padding: 1.1rem; border-radius: 1.25rem; background: rgba(255,255,255,.75); border: 2px dashed var(--mango); text-align: center; }
   .ask-q { font-size: 1.6rem; margin-bottom: .4rem; }
   .gp-form { display: grid; gap: .9rem; text-align: left; margin-top: .8rem; }
+  .gp-form[hidden], .thank-card[hidden], #gpBday[hidden] { display: none; }
+  .gp-choices { display: grid; gap: .6rem; margin-top: .7rem; }
+  .linkbtn { display: block; margin: .7rem auto 0; min-height: 2.75rem; padding: .3rem .8rem; border: 0; background: none; color: var(--ube); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .linkbtn[hidden] { display: none; }
+  .linkbtn:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .gp-title { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--ube); }
+  #gpBday { margin-top: .8rem; display: grid; gap: .8rem; justify-items: center; text-align: center; }
+  #gpBday p { font-size: 1.15rem; margin: 0; }
   .gp-form fieldset { border: 0; padding: 0; margin: 0; }
   .gp-form legend { font-weight: 700; margin-bottom: .35rem; }
   .gp-form .btn[hidden] { display: none; }
@@ -276,7 +303,7 @@
   .step { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ube); background: var(--white); color: var(--ube); font-size: 1.4rem; font-weight: 700; line-height: 1; display: grid; place-items: center; padding: 0; transition: background-color .15s; }
   .step:hover { background-color: var(--ube-mist); }
   .step:disabled { opacity: .35; cursor: default; }
-  #guestsOut { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.8rem; color: var(--ube); }
+  #gpGuestsOut { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.8rem; color: var(--ube); }
   .preview { border-left: 4px solid var(--mango); background: var(--ube-mist); padding: .5rem .85rem; line-height: 1.45; border-radius: 0 .6rem .6rem 0; }
   .form-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; }
   .form-actions .btn[hidden] { display: none; }
@@ -295,6 +322,13 @@
     box-sizing: content-box;
   }
   .nav .btn { padding: .65rem 1.2rem; min-width: 5rem; }
+  .next-guide { position: absolute; right: .75rem; bottom: calc(100% + .6rem); margin: 0; padding: .45rem .9rem; border-radius: 999px; background: var(--mango); color: var(--plum); font-weight: 700; font-size: .95rem; line-height: 1.2; box-shadow: 0 3px 12px rgba(94,37,64,.28); opacity: 0; transform: translateY(.4rem); transition: opacity .3s, transform .3s; pointer-events: none; }
+  .next-guide::after { content: ""; position: absolute; right: 1.6rem; top: 100%; border: .45rem solid transparent; border-top-color: var(--mango); border-bottom: 0; }
+  .next-guide span { display: inline-block; font-size: 1.15em; }
+  .next-guide.on { opacity: 1; transform: none; animation: guidePulse 1.8s ease-in-out .4s infinite; }
+  .next-guide.on span { animation: guideArrow 1.8s ease-in-out .4s infinite; }
+  @keyframes guidePulse { 50% { transform: translateY(-3px) scale(1.04); } }
+  @keyframes guideArrow { 50% { transform: translateX(4px); } }
   .nav .btn[disabled] { opacity: .35; pointer-events: none; }
   .nav .btn.nudge { animation: nudge 1.2s ease-in-out 3; }
   @keyframes nudge { 0%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(251,224,176,0); } 50% { transform: translateX(4px); box-shadow: 0 0 0 .5rem rgba(251,224,176,.25); } }
@@ -312,17 +346,30 @@
   .curtain.dragging { cursor: grabbing; }
   .curtain.fade { opacity: 0; pointer-events: none !important; transition: opacity .35s ease; }
   .curtain .half {
-    position: absolute; top: 0; bottom: 0; width: 50.5%;
+    position: absolute; top: 0; bottom: 0; width: 50.5%; overflow: hidden;
     transition: transform .3s cubic-bezier(.7,0,.25,1);
-    background-color: var(--lav2);
-    background-image:
-      radial-gradient(circle, #FFFFFFB3 0 1.5px, transparent 2px), radial-gradient(circle, #E3B34188 0 1.5px, transparent 2px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 14px, rgba(158,74,104,.12) 14px 28px),
-      linear-gradient(180deg, var(--petal-bg2), var(--lav2));
-    background-size: 46px 46px, 71px 71px, auto, auto; background-position: 7px 12px, 30px 40px, 0 0, 0 0;
+    background: radial-gradient(120% 60% at 50% 0, #FFFFFF 0, transparent 70%), linear-gradient(180deg, #FFF8FB, #FCE9F1 55%, #F3E9FB);
   }
+  .curtain .half svg { position: absolute; top: 0; height: 100%; width: calc(100vh * .2325); max-width: 100%; pointer-events: none; overflow: hidden; }
+  .curtain .l svg { right: 0; } .curtain .r svg { left: 0; transform: scaleX(-1); }
+  .vine { stroke-dasharray: 1; animation: grow 2.2s ease-out var(--d, 0s) backwards; }
+  .lf { transform-box: fill-box; transform-origin: 0 50%; animation: leafIn .7s cubic-bezier(.3,1.4,.5,1) var(--d) backwards, leafSway 4.5s ease-in-out calc(var(--d) + 1s) infinite alternate; }
+  .fw { animation: fade .8s ease-out var(--d) backwards; }
+  .fl { transform-box: fill-box; transform-origin: center; animation: flap .45s ease-in-out var(--d, 0s) infinite alternate; }
+  .drift { animation: drift 7s ease-in-out var(--d) infinite alternate; }
+  .bob { animation: bob 3.2s ease-in-out var(--d, 0s) infinite alternate; }
+  .gl { animation: glow 3s ease-in-out var(--d) infinite alternate; }
+  .spk path { transform-box: fill-box; transform-origin: center; animation: twinkle 2s ease-in-out var(--d) infinite alternate; }
+  @keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes leafIn { from { transform: scale(0); } }
+  @keyframes leafSway { to { transform: rotate(7deg); } }
+  @keyframes fade { from { opacity: 0; transform: scale(.3); } }
+  @keyframes flap { to { transform: scaleX(.35); } }
+  @keyframes drift { to { transform: translate(14px, -22px); } }
+  @keyframes bob { to { transform: translateY(-5px); } }
+  @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
   .curtain.intro:not(.dragging) .half { transition: transform .55s cubic-bezier(.3,1.5,.5,1); }
-  .curtain.closed .half { box-shadow: 0 0 30px rgba(94,37,64,.22); }
+  .curtain.closed .half { box-shadow: 0 0 24px rgba(194,124,149,.28); }
   .curtain .l { left: 0; transform: translateX(calc(var(--open, 1) * -101%)); }
   .curtain .r { right: 0; transform: translateX(calc(var(--open, 1) * 101%)); }
   .curtain .l::after, .curtain .r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, transparent, var(--gold), #FFF3C4, var(--gold), transparent); opacity: .8; }
@@ -335,9 +382,9 @@
   .gstar { position: absolute; width: var(--s); height: var(--s); left: var(--x); top: var(--y); background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: .7; animation: twinkle var(--t) ease-in-out var(--dl) infinite alternate; pointer-events: none; }
   @keyframes twinkle { from { opacity: .25; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
   .gate-card {
-    position: relative; z-index: 1; width: calc(100% - 2.5rem); max-width: 26rem; text-align: center; color: var(--plum);
-    background: linear-gradient(180deg, #FFFAF5, var(--ube-mist) 60%, var(--lav)); border: 2px solid var(--ube); padding: 1.6rem 1.5rem 1.4rem;
-    border-radius: 7rem 7rem 1.5rem 1.5rem; box-shadow: 0 0 0 5px #FFFFFFAA, 0 0 2rem #E3B34166;
+    position: relative; z-index: 1; width: calc(100% - 6rem); max-width: 16.5rem; text-align: center; color: var(--plum);
+    background: linear-gradient(180deg, #FFFFFFE6, #FDEFF5E6 70%, #F1E8FBE6); border: 1.5px solid #C98BA0; padding: 1.6rem 1rem 1.3rem;
+    border-radius: 7rem 7rem 1.5rem 1.5rem; box-shadow: 0 0 0 4px #FFFFFFB0, 0 0 1.6rem #E3B34155;
     transition: opacity .3s, transform .3s;
   }
   .gate-card.gone { opacity: 0; transform: scale(.95); pointer-events: none; visibility: hidden; transition: opacity .3s, transform .3s, visibility 0s .3s; }
@@ -460,7 +507,7 @@
   @media (max-height: 30rem) { .welcome h1 { font-size: clamp(2.6rem, 16svh, 4rem); } .sky { height: 7.5rem; } }
   @media (min-width: 40rem) and (max-height: 30rem) { .page-inner { max-width: 48rem; } }
   @media (prefers-reduced-motion: reduce) {
-    .cue .chev, .cue.on { animation: none; }
+    .cue .chev, .cue.on, .next-guide.on, .next-guide.on span { animation: none; }
     .cue, .cue-fade { transition: none; }
     .spot { rotate: none; }
     .spot-btn.has img, .spot-btn.has:hover img, .spot-empty b { animation: none; transition: none; transform: none; }
@@ -469,10 +516,11 @@
     .progress b { transition: none; }
     .count-row strong.tock, .wall li, .thank-card { animation: none; }
     .balloon, .flame i, .nav .btn.nudge, .curtain.peek .half { animation: none !important; }
+    .page.in .welcome .join, .welcome .join::before, .welcome .join::after { animation: none !important; }
     .page.in .page-inner > *, .page.in .photo img, .page.in .photo::after, .page.in .welcome h1, #stamp.show, .cake.out .smoke { animation: none; }
     .welcome .photo, .welcome h1, .welcome .sky { translate: none; transition: none; }
     .curtain .half, .gate-card, .curtain.intro:not(.dragging) .half { transition: none; }
-    .gstar, .orb, .handle::before, .handle::after, .handle.wiggle, .crown .tw { animation: none !important; }
+    .vine, .lf, .fw, .fl, .drift, .bob, .gl, .spk path, .gstar, .orb, .handle::before, .handle::after, .handle.wiggle, .crown .tw { animation: none !important; }
     .curtain.fade { transition: opacity .35s ease; }
   }
 </style>
@@ -515,7 +563,7 @@
   <!-- 1 Welcome -->
   <section class="page p-banig banig active" id="pgWelcome" data-title="Welcome" aria-label="Welcome">
     <div class="page-inner welcome">
-      <p>Join us for the christening of</p>
+      <p class="join">Join us for the christening of</p>
       <svg class="crown" viewBox="0 0 200 64" aria-hidden="true"><use href="#crownArt"/></svg>
       <h1>Avree</h1>
       <p class="surname">Bermudez</p>
@@ -534,33 +582,42 @@
       <div class="ask" id="gpAsk">
         <h2 class="title ask-q">Will you be our Ninong / Ninang for baby Avree?</h2>
         <p class="note" id="askNote">It would mean the world to us. Tell us your answer here. There is no pressure. If you cannot, we understand.</p>
-        <div class="gp-form">
+        <div class="gp-choices">
+          <button class="btn" type="button" id="gpYes" aria-controls="gpForm" aria-expanded="false">Yes, I'd be honored</button>
+          <button class="btn ghost" type="button" id="gpNo" aria-controls="gpForm" aria-expanded="false">If not, we understand</button>
+        </div>
+        <button class="linkbtn" type="button" id="gpChange" hidden>Change my mind</button>
+        <div class="thank-card" id="gpBday" role="status" hidden>
+          <p>You can still come to the birthday party if you want.</p>
+          <a class="btn" id="gpBdayLink" href="https://bermudezjimmel.github.io/avree-birthday/">Go to the birthday invitation</a>
+        </div>
+        <form class="gp-form" id="gpForm" hidden novalidate>
           <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-          <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name"></div>
-          <fieldset>
+          <h3 class="gp-title" id="gpTitle" tabindex="-1"></h3>
+          <div><label for="gpName" id="gpNameLbl">Your name</label><input type="text" id="gpName" autocomplete="name" maxlength="80"></div>
+          <fieldset id="gpRoleRow">
             <legend>I would be Avree's</legend>
             <div class="choice">
               <label><input type="radio" name="gpRole" value="ninong" checked><span>Ninong</span></label>
               <label><input type="radio" name="gpRole" value="ninang"><span>Ninang</span></label>
             </div>
           </fieldset>
-          <fieldset>
-            <legend>My answer</legend>
-            <div class="choice">
-              <label><input type="radio" name="gpAns" value="yes" checked><span>Yes, I'd be honored</span></label>
-              <label><input type="radio" name="gpAns" value="no"><span>If not, we understand</span></label>
+          <div id="gpGuestsRow">
+            <span class="lbl" id="gpGuestsLbl">How many people are coming, including you?</span>
+            <div class="stepper" role="group" aria-labelledby="gpGuestsLbl">
+              <button class="step" id="gpMinus" type="button" aria-label="One less person">&minus;</button>
+              <output id="gpGuestsOut" aria-live="polite">1</output>
+              <button class="step" id="gpPlus" type="button" aria-label="One more person">+</button>
             </div>
-          </fieldset>
-          <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
+          </div>
+          <div id="gpNoteRow"><label for="gpMsg">A note for Avree (optional)</label><textarea id="gpMsg" rows="2" maxlength="200"></textarea></div>
           <div class="form-actions">
-            <button class="btn" type="button" id="gpSheet" hidden>Send my answer</button>
-            <button class="btn" type="button" id="gpCopy">Copy my answer</button>
-            <button class="btn ghost" type="button" id="gpSms" hidden>Answer by text</button>
-            <button class="btn ghost" type="button" id="gpMsgr" hidden>Answer on Messenger</button>
-            <button class="btn ghost" type="button" id="gpVbr" hidden>Answer on Viber</button>
+            <button class="btn" type="submit" id="gpSend">Send my answer</button>
           </div>
           <p class="status" id="gpStatus" role="status"></p>
-          <p class="thank-card" id="gpThanks" role="status" hidden></p>
+        </form>
+        <div class="thank-card" id="gpThanks" role="status" tabindex="-1" hidden>
+          <p id="gpThanksText"></p>
         </div>
       </div>
     </div>
@@ -613,12 +670,19 @@
   <!-- Gifts -->
   <section class="page p-white" id="pgGifts" data-title="Gifts" aria-label="Gifts">
     <div class="page-inner">
-      <h2 class="title">A gift for Avree</h2>
-      <p class="note">Your love is the best gift. If you wish to give a monetary gift, you can send it here.</p>
-      <figure class="gift-qr">
-        <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for a monetary gift to Jimmel Bermudez" decoding="async">
-        <figcaption>Scan with your banking app</figcaption>
-      </figure>
+            <h2 class="title">A gift for Avree</h2>
+      <p class="note" style="margin-bottom:.9rem">Your presence is the best gift we could ask for. If you would like to give something for Avree, here are some ideas.</p>
+      <article class="event">
+        <h3>Gift ideas</h3>
+        <p>A small toy, a book, or some clothes for Avree is always welcome. You can hand it to us at the christening.</p>
+      </article>
+      <details class="gift-opt">
+        <summary>If you prefer, you can send a gift online</summary>
+        <figure class="gift-qr">
+          <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for an online gift to Jimmel Bermudez" decoding="async" loading="lazy">
+          <figcaption>Scan with your banking app</figcaption>
+        </figure>
+      </details>
     </div>
   </section>
 
@@ -626,58 +690,14 @@
   <section class="page p-mist" id="pgRequest" data-title="A request" aria-label="A request">
     <div class="page-inner">
       <h2 class="title">A request for Avree's health</h2>
-      <p class="note" id="ruleNote"></p>
-      <button class="pledge" id="pledge" type="button" aria-pressed="false">
-        <span class="pledge-fill"></span>
-        <span class="pledge-text" id="pledgeText">Press and hold to promise</span>
-      </button>
-      <p class="small" id="pledgeHint" aria-live="polite">Hold the button to promise you won't kiss Avree.</p>
-      <p class="stamp" id="stamp" hidden>Promised!</p>
-    </div>
-  </section>
-
-  <!-- 8 Reply -->
-  <section class="page p-white" id="pgReply" data-title="Reply" aria-label="Reply">
-    <div class="page-inner">
-      <h2 class="title">Will you come?</h2>
-      <p class="note" id="rsvpNote"></p>
-      <form id="rsvpForm" novalidate>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-        <div>
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-        </div>
-        <fieldset>
-          <legend>Can you make it?</legend>
-          <div class="choice">
-            <label><input type="radio" name="going" value="yes" checked><span>Yes, we'll be there</span></label>
-            <label><input type="radio" name="going" value="no"><span>Sorry, we can't</span></label>
-          </div>
-        </fieldset>
-        <div id="guestsRow">
-          <span class="lbl" id="guestsLbl">How many people are coming, including you?</span>
-          <div class="stepper" role="group" aria-labelledby="guestsLbl">
-            <button class="step" id="minus" type="button" aria-label="One less person">&minus;</button>
-            <output id="guestsOut" aria-live="polite">1</output>
-            <button class="step" id="plus" type="button" aria-label="One more person">+</button>
-          </div>
-        </div>
-        <div>
-          <label for="msg">Message for Avree (optional)</label>
-          <textarea id="msg" name="msg" rows="2"></textarea>
-        </div>
-        <div class="preview">
-          <p class="lbl">Your reply will say</p>
-          <p id="preview"></p>
-        </div>
-        <div class="form-actions">
-          <button class="btn" type="submit" id="sendBtn">Send my reply by text</button>
-          <button class="btn ghost" type="button" id="msgrBtn" hidden>Reply on Messenger</button>
-          <button class="btn ghost" type="button" id="vbrBtn" hidden>Reply on Viber</button>
-        </div>
-        <p class="status" id="status" role="status"></p>
-        <p class="thank-card" id="thankCard" role="status" hidden></p>
-      </form>
+      <p class="note">Avree is still very small, and her body is still growing strong. Please help us keep her well.</p>
+      <ul class="rules">
+        <li>Please stay home if you have a fever, cough or colds.</li>
+        <li>Please wash or sanitize your hands before you hold Avree.</li>
+        <li>Please, no kisses on the baby. Smiles, waves and hellos are very welcome.</li>
+      </ul>
+      <button class="btn promise-btn" id="promiseBtn" type="button" aria-pressed="false" aria-describedby="promiseHint">I promise</button>
+      <p class="small" id="promiseHint" aria-live="polite">Please tap the button to go to the next page.</p>
       <p class="thanks">Thank you so much!</p>
       <p class="hosts" id="hosts"></p>
     </div>
@@ -695,19 +715,37 @@
   <div class="dots" id="dots"></div>
   <p class="count" id="count" aria-live="polite"></p>
   <button class="btn" id="nextBtn" type="button">Next</button>
+  <p class="next-guide" id="nextGuide" aria-hidden="true">Done reading? Tap Next <span>&rsaquo;</span></p>
 </nav>
 
-<!-- Curtain and cover -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="mGlow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+<symbol id="fairyArt" viewBox="0 0 40 56"><g class="wg"><ellipse cx="9" cy="22" rx="8" ry="13" transform="rotate(-25 9 22)" fill="#E9DDFB" stroke="#fff" stroke-width=".8" opacity=".9"/><ellipse cx="31" cy="22" rx="8" ry="13" transform="rotate(25 31 22)" fill="#E9DDFB" stroke="#fff" stroke-width=".8" opacity=".9"/></g><path d="M20 24 L9 50 Q20 55 31 50Z" fill="#F7B8CD" stroke="#fff" stroke-width=".8"/><path d="M14 40 Q20 44 26 40" stroke="#fff" fill="none" opacity=".7"/><circle cx="20" cy="14" r="7" fill="#FFE3D3"/><path d="M13 14 Q13 5 20 5 Q27 5 27 14 Q24 9 20 9 Q16 9 13 14Z" fill="#B98563"/><circle cx="15" cy="6.5" r="2.2" fill="#F7B8CD"/><circle cx="20" cy="4.5" r="2.2" fill="#FBE0EA"/><circle cx="25" cy="6.5" r="2.2" fill="#F7B8CD"/><circle cx="17.8" cy="15" r=".9" fill="#5E2540"/><circle cx="22.2" cy="15" r=".9" fill="#5E2540"/><path d="M18.5 18 Q20 19.2 21.5 18" stroke="#C27C95" fill="none" stroke-width=".7"/></symbol>
+<symbol id="archHalf" viewBox="-6 0 186 800">
+<path class="vine" pathLength="1" d="M24 800C42 700 6 640 24 560S40 420 22 350 36 230 30 150" fill="none" stroke="#C98BA0" stroke-width="2" stroke-linecap="round"/>
+<path class="vine" pathLength="1" style="--d:.5s" d="M12 800C26 720 34 660 14 600S4 480 20 400" fill="none" stroke="#D9A9BA" stroke-width="1.2" stroke-linecap="round"/>
+<g transform="translate(22 770) rotate(-208) scale(1.27)"><path class="lf" style="--d:0.40s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(26 783) rotate(-150) scale(1.13)"><path class="lf" style="--d:0.55s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(25 743) rotate(-216) scale(1.21)"><path class="lf" style="--d:0.50s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 756) rotate(-159) scale(0.98)"><path class="lf" style="--d:0.65s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(27 716) rotate(-217) scale(1.25)"><path class="lf" style="--d:0.59s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(31 729) rotate(-156) scale(0.82)"><path class="lf" style="--d:0.74s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(28 689) rotate(-205) scale(1.01)"><path class="lf" style="--d:0.69s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(32 702) rotate(-155) scale(0.85)"><path class="lf" style="--d:0.84s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 662) rotate(-205) scale(0.83)"><path class="lf" style="--d:0.78s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(33 675) rotate(-144) scale(0.86)"><path class="lf" style="--d:0.93s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(28 635) rotate(-211) scale(1.12)"><path class="lf" style="--d:0.88s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(32 648) rotate(-144) scale(1.27)"><path class="lf" style="--d:1.03s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(27 608) rotate(-200) scale(1.09)"><path class="lf" style="--d:0.97s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(31 621) rotate(-161) scale(1.29)"><path class="lf" style="--d:1.12s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(25 581) rotate(-217) scale(1.08)"><path class="lf" style="--d:1.07s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 594) rotate(-158) scale(0.94)"><path class="lf" style="--d:1.22s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(22 554) rotate(-214) scale(1.07)"><path class="lf" style="--d:1.17s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(26 567) rotate(-144) scale(0.95)"><path class="lf" style="--d:1.32s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(19 527) rotate(-213) scale(0.85)"><path class="lf" style="--d:1.26s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(23 540) rotate(-144) scale(1.12)"><path class="lf" style="--d:1.41s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(17 500) rotate(-207) scale(0.85)"><path class="lf" style="--d:1.36s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(21 513) rotate(-160) scale(1.08)"><path class="lf" style="--d:1.51s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(16 473) rotate(-199) scale(0.90)"><path class="lf" style="--d:1.45s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(20 486) rotate(-145) scale(1.01)"><path class="lf" style="--d:1.60s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(15 446) rotate(-208) scale(1.03)"><path class="lf" style="--d:1.55s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(19 459) rotate(-148) scale(0.98)"><path class="lf" style="--d:1.70s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(16 419) rotate(-211) scale(1.20)"><path class="lf" style="--d:1.65s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(20 432) rotate(-155) scale(0.84)"><path class="lf" style="--d:1.80s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(17 392) rotate(-209) scale(1.06)"><path class="lf" style="--d:1.74s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(21 405) rotate(-152) scale(1.16)"><path class="lf" style="--d:1.89s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(19 365) rotate(-209) scale(1.10)"><path class="lf" style="--d:1.84s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(23 378) rotate(-160) scale(0.86)"><path class="lf" style="--d:1.99s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(22 338) rotate(-205) scale(0.88)"><path class="lf" style="--d:1.93s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(26 351) rotate(-152) scale(0.88)"><path class="lf" style="--d:2.08s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(25 311) rotate(-203) scale(1.01)"><path class="lf" style="--d:2.03s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 324) rotate(-160) scale(1.18)"><path class="lf" style="--d:2.18s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(27 284) rotate(-200) scale(1.19)"><path class="lf" style="--d:2.12s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(31 297) rotate(-152) scale(0.97)"><path class="lf" style="--d:2.27s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(28 257) rotate(-207) scale(1.10)"><path class="lf" style="--d:2.22s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(32 270) rotate(-144) scale(1.20)"><path class="lf" style="--d:2.37s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 230) rotate(-216) scale(1.22)"><path class="lf" style="--d:2.32s" fill="#CDB8F0" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(33 243) rotate(-154) scale(1.04)"><path class="lf" style="--d:2.47s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(29 203) rotate(-216) scale(0.83)"><path class="lf" style="--d:2.41s" fill="#E8A3BC" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(33 216) rotate(-153) scale(1.12)"><path class="lf" style="--d:2.56s" fill="#D98BAA" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(27 176) rotate(-204) scale(0.94)"><path class="lf" style="--d:2.51s" fill="#F2BFD1" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g><g transform="translate(31 189) rotate(-150) scale(1.24)"><path class="lf" style="--d:2.66s" fill="#B8DFCB" d="M0 0C3-7 12-8 17 0C12 7 3 7 0 0Z"/></g>
+<g transform="translate(176 52)" class="fw" style="--d:0.2s"><g fill="#F7B8CD"><ellipse cx="0" cy="-6.8" rx="4.6" ry="6.8" transform="rotate(0)"/><ellipse cx="0" cy="-6.8" rx="4.6" ry="6.8" transform="rotate(72)"/><ellipse cx="0" cy="-6.8" rx="4.6" ry="6.8" transform="rotate(144)"/><ellipse cx="0" cy="-6.8" rx="4.6" ry="6.8" transform="rotate(216)"/><ellipse cx="0" cy="-6.8" rx="4.6" ry="6.8" transform="rotate(288)"/></g><circle r="3.1" fill="#E3B341"/></g><g transform="translate(150 40)" class="fw" style="--d:0.4s"><g fill="#F2BFD1"><ellipse cx="0" cy="-5.6" rx="3.8" ry="5.6" transform="rotate(0)"/><ellipse cx="0" cy="-5.6" rx="3.8" ry="5.6" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="3.8" ry="5.6" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="3.8" ry="5.6" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="3.8" ry="5.6" transform="rotate(288)"/></g><circle r="2.5" fill="#E3B341"/></g><g transform="translate(126 40)" class="fw" style="--d:0.6s"><g fill="#FBE0EA"><ellipse cx="0" cy="-5.0" rx="3.4" ry="5.0" transform="rotate(0)"/><ellipse cx="0" cy="-5.0" rx="3.4" ry="5.0" transform="rotate(72)"/><ellipse cx="0" cy="-5.0" rx="3.4" ry="5.0" transform="rotate(144)"/><ellipse cx="0" cy="-5.0" rx="3.4" ry="5.0" transform="rotate(216)"/><ellipse cx="0" cy="-5.0" rx="3.4" ry="5.0" transform="rotate(288)"/></g><circle r="2.2" fill="#E3B341"/></g><g transform="translate(104 52)" class="fw" style="--d:0.8s"><g fill="#F7B8CD"><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(0)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(72)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(144)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(216)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(288)"/></g><circle r="2.0" fill="#E3B341"/></g><g transform="translate(86 70)" class="fw" style="--d:1.0s"><g fill="#F2BFD1"><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(0)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(72)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(144)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(216)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(288)"/></g><circle r="1.7" fill="#E3B341"/></g><g transform="translate(30 150)" class="fw" style="--d:1.2s"><g fill="#F7B8CD"><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(0)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(72)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(144)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(216)"/><ellipse cx="0" cy="-4.3" rx="2.9" ry="4.3" transform="rotate(288)"/></g><circle r="2.0" fill="#E3B341"/></g><g transform="translate(26 300)" class="fw" style="--d:1.5s"><g fill="#FBE0EA"><ellipse cx="0" cy="-3.1" rx="2.1" ry="3.1" transform="rotate(0)"/><ellipse cx="0" cy="-3.1" rx="2.1" ry="3.1" transform="rotate(72)"/><ellipse cx="0" cy="-3.1" rx="2.1" ry="3.1" transform="rotate(144)"/><ellipse cx="0" cy="-3.1" rx="2.1" ry="3.1" transform="rotate(216)"/><ellipse cx="0" cy="-3.1" rx="2.1" ry="3.1" transform="rotate(288)"/></g><circle r="1.4" fill="#E3B341"/></g><g transform="translate(24 520)" class="fw" style="--d:1.8s"><g fill="#F2BFD1"><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(0)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(72)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(144)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(216)"/><ellipse cx="0" cy="-3.7" rx="2.5" ry="3.7" transform="rotate(288)"/></g><circle r="1.7" fill="#E3B341"/></g>
+<g class="drift" style="--d:0s"><use class="fl" href="#bflyArt" x="60" y="95" width="26" height="22"/></g>
+<g class="drift" style="--d:-2s"><use class="fl" style="--d:-.3s" href="#bflyArt" x="40" y="230" width="20" height="17"/></g>
+<g class="drift" style="--d:-4s"><use class="fl" style="--d:-.2s" href="#bflyArt" x="120" y="150" width="18" height="15"/></g>
+<g class="bob"><use href="#fairyArt" x="104" y="64" width="40" height="56"/></g>
+<g class="bob" style="--d:-1.6s"><use href="#fairyArt" x="88" y="700" width="28" height="39"/></g>
+<g class="bob" style="--d:-.8s"><use href="#fairyArt" x="8" y="690" width="24" height="34"/></g>
+<g transform="translate(138 792)"><circle class="gl" style="--d:0s" cx="0" cy="-20" r="54" fill="url(#mGlow)"/><path d="M-8.3 0 Q-6.4 -19.8 -7.7 -27.8 H7.7 Q6.4 -19.8 8.3 0Z" fill="#FFF1E6" stroke="#E9C9B8" stroke-width=".8"/><path d="M-32.0 -24.6 Q0 -69.4 32.0 -24.6 Q0 -17.9 -32.0 -24.6Z" fill="#E0728F" stroke="#B85A7A" stroke-width=".8"/><g transform="translate(0 -24.6)"><circle cx="-14.1" cy="-17.9" r="5.1" fill="#fff" opacity=".92"/><circle cx="7.7" cy="-24.6" r="3.8" fill="#fff" opacity=".92"/><circle cx="16.0" cy="-11.1" r="4.5" fill="#fff" opacity=".92"/><circle cx="-3.2" cy="-7.9" r="3.2" fill="#fff" opacity=".92"/></g></g><g transform="translate(72 796)"><circle class="gl" style="--d:0.9s" cx="0" cy="-12" r="34" fill="url(#mGlow)"/><path d="M-5.2 0 Q-4.0 -12.4 -4.8 -17.4 H4.8 Q4.0 -12.4 5.2 0Z" fill="#FFF1E6" stroke="#E9C9B8" stroke-width=".8"/><path d="M-20.0 -15.4 Q0 -43.4 20.0 -15.4 Q0 -11.2 -20.0 -15.4Z" fill="#E58AA6" stroke="#B85A7A" stroke-width=".8"/><g transform="translate(0 -15.4)"><circle cx="-8.8" cy="-11.2" r="3.2" fill="#fff" opacity=".92"/><circle cx="4.8" cy="-15.4" r="2.4" fill="#fff" opacity=".92"/><circle cx="10.0" cy="-6.9" r="2.8" fill="#fff" opacity=".92"/><circle cx="-2.0" cy="-5.0" r="2.0" fill="#fff" opacity=".92"/></g></g><g transform="translate(26 790)"><circle class="gl" style="--d:1.7s" cx="0" cy="-9" r="24" fill="url(#mGlow)"/><path d="M-3.6 0 Q-2.8 -8.7 -3.4 -12.2 H3.4 Q2.8 -8.7 3.6 0Z" fill="#FFF1E6" stroke="#E9C9B8" stroke-width=".8"/><path d="M-14.0 -10.8 Q0 -30.4 14.0 -10.8 Q0 -7.8 -14.0 -10.8Z" fill="#D9667F" stroke="#B85A7A" stroke-width=".8"/><g transform="translate(0 -10.8)"><circle cx="-6.2" cy="-7.8" r="2.2" fill="#fff" opacity=".92"/><circle cx="3.4" cy="-10.8" r="1.7" fill="#fff" opacity=".92"/><circle cx="7.0" cy="-4.9" r="2.0" fill="#fff" opacity=".92"/><circle cx="-1.4" cy="-3.5" r="1.4" fill="#fff" opacity=".92"/></g></g>
+<g class="spk"><path d="M60 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#E3B341" style="--d:0s"/><path d="M158 120l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#E3B341" style="--d:.8s"/><path d="M40 340l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#E3B341" style="--d:1.4s"/><path d="M150 650l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#E3B341" style="--d:.3s"/></g>
+</symbol></defs></svg>
+<!-- Fairy-arch gate and cover -->
 <div class="curtain closed intro peek" id="curtain">
-  <div class="half l"></div>
-  <div class="half r"></div>
+  <div class="half l"><svg viewBox="-6 0 186 800" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#archHalf"/></svg></div>
+  <div class="half r"><svg viewBox="-6 0 186 800" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#archHalf"/></svg></div>
   <div class="gate-card" id="gateCard">
     <p>Invitation</p>
     <svg class="crown" viewBox="0 0 200 64" aria-hidden="true"><use href="#crownArt"/></svg>
     <h1>Avree</h1>
     <p>You're invited to a christening.</p>
-    <button class="handle" id="handle" type="button" aria-label="Swipe to open the magic curtain. Drag it sideways or up, or press Enter, Space or an arrow key."><span class="orb"></span></button>
-    <p class="gate-hint" aria-hidden="true">Swipe to open the magic curtain</p>
+    <button class="handle" id="handle" type="button" aria-label="Swipe to open the fairy gate. Drag it sideways or up, or press Enter, Space or an arrow key."><span class="orb"></span></button>
+    <p class="gate-hint" aria-hidden="true">Swipe to open the fairy gate</p>
   </div>
 </div>
 
@@ -734,7 +772,7 @@ const CONFIG = {
   start: "2027-01-16T10:00:00+08:00",
   hosts: "With love, Jim & Angela Bermudez",
   welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her christening. Please join us for the blessing at church.",
-  godNote: "Ninong and ninang, of all the people we love, we chose you to guide our baby girl. Thank you for saying yes. Your place is beside us at the altar.",
+  godNote: "Ninong and ninang, of all the people we love, we chose you to guide our baby girl.",
   events: [
     { title: "Christening", time: "10:00 AM", place: "Santa Krus Parish", address: "Diocese of Novaliches", mapQuery: "Santa Krus Parish, Diocese of Novaliches",
       mapUrl: "https://maps.app.goo.gl/3WmakFAShv5BtNgM7",
@@ -746,14 +784,6 @@ const CONFIG = {
     { time: "9:30 AM",  text: "Guests arrive at the church" },
     { time: "10:00 AM", text: "Christening ceremony" }
   ],
-  ruleNote: "Avree is still very small, and her immune system is still growing. Please do not kiss her. Smiles, waves, and hellos are very welcome. If you have a cough or cold, we kindly ask that you keep a little distance. Thank you for loving her gently.",
-  rsvpNote: "Please reply soon so we can prepare enough seats.",
-  // Your mobile number in international format, digits only. Example: 639171234567. Leave empty to hide "Send by text".
-  rsvpPhone: "",
-  // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
-  rsvpMessenger: "",
-  // Your Viber number in international format, digits only. Example: 639171234567. Leave empty to hide the Viber button.
-  rsvpViber: "",
   // Paste the Google Apps Script /exec URL here to save replies to your Google Sheet (see FILL-IN.md). Leave empty to keep the old behaviour.
   SHEET_URL: "https://script.google.com/macros/s/AKfycbwIn-v72w4hRVQP1nPIeNsas8ebk5JqtRyreeYfZdBnn2bl-M1KpCj92I8EzjVh3w7h/exec"
 };
@@ -793,13 +823,7 @@ $("#sdDate").textContent = part({ month: "long", day: "numeric" });
 $("#sdYear").textContent = part({ year: "numeric" });
 $("#sdTime").textContent = `The christening starts at ${CONFIG.events[0].time}`;
 lines($("#gpNote"), CONFIG.godNote, ["you are our chosen godparents"]);
-lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
-lines($("#rsvpNote"), CONFIG.rsvpNote);
 $("#hosts").textContent = CONFIG.hosts;
-if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
-if (CONFIG.SHEET_URL) $("#sendBtn").textContent = "Send my reply";
-if (!CONFIG.rsvpMessenger) $("#msgrBtn").hidden = true;
-if (!CONFIG.rsvpViber) $("#vbrBtn").hidden = true;
 $("#book").inert = true; $("#book").setAttribute("aria-hidden", "true");
 $(".nav").inert = true;
 
@@ -997,6 +1021,8 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => e
 document.querySelectorAll(".event, .timeline li, .gp, .scratch, .count-wrap, .form-actions, .preview").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--rd", ((i % 3) * .08) + "s"); });
 const curtain = $("#curtain"), gateCard = $("#gateCard"), dotsEl = $("#dots");
 let current = 0, busy = true, opened = false, navigated = false;
+let endedNo = false;   // true once a guest answers "If not, we understand": no slides after this one
+const promiseBtn = $("#promiseBtn"), isPromised = () => promiseBtn.getAttribute("aria-pressed") === "true", promiseHint = $("#promiseHint"), reqIdx = pages.findIndex(p => p.id === "pgRequest"), gpIdx = pages.findIndex(p => p.id === "pgGodparents");
 const TURN = reduceMotion ? 0 : 300;
 
 pages.forEach((p, i) => {
@@ -1010,15 +1036,30 @@ function updateNav() {
   document.documentElement.style.setProperty("--prog", ((current + 1) / pages.length).toFixed(3));
   $("#backBtn").disabled = current === 0;
   $("#nextBtn").disabled = current === pages.length - 1;
+  const locked = current === reqIdx && !isPromised() && current < pages.length - 1;
+  $("#nextBtn").setAttribute("aria-disabled", locked ? "true" : "false");
+  $("#nextBtn").classList.toggle("locked", locked);
+  $("#nextBtn").hidden = endedNo && current >= gpIdx;
   [...dotsEl.children].forEach((d, i) => d.setAttribute("aria-current", i === current ? "true" : "false"));
   $("#count").textContent = `${pages[current].dataset.title} (${current + 1} of ${pages.length})`;
+  updateGuide();
 }
 /* ---------- Scroll cue: shows when the page has more below, hides near the end ---------- */
 const cueBtn = $("#scrollCue"), cueFade = $("#cueFade");
+/* Friendly "Done reading? Tap Next" bubble: at the bottom of the page (or when it fits), never on the last page or where Next is locked */
+function updateGuide() {
+  const pg = pages[current], nb = $("#nextBtn");
+  const atEnd = pg.scrollHeight - pg.clientHeight - pg.scrollTop <= 12;
+  const gateLocked = current === reqIdx && !isPromised();
+  const ended = typeof endedNo !== "undefined" && endedNo && current >= gpIdx;
+  const on = opened && atEnd && current < pages.length - 1 && !gateLocked && !ended && !nb.disabled && !nb.hidden;
+  $("#nextGuide").classList.toggle("on", on);
+}
 function updateCue() {
   const pg = pages[current];
   const left = pg.scrollHeight - pg.clientHeight - pg.scrollTop;
   const on = left > 12;
+  updateGuide();
   if (on) cueFade.style.setProperty("--fade-c", getComputedStyle(pg).backgroundColor);
   cueBtn.classList.toggle("on", on); cueFade.classList.toggle("on", on);
   cueBtn.tabIndex = on ? 0 : -1; cueBtn.setAttribute("aria-hidden", on ? "false" : "true");
@@ -1048,8 +1089,21 @@ function show(i) {
   updateNav();
   updateCue();
 }
+/* Nobody gets past the health request until "I promise" is ticked (Next, swipe, keys, dots, history). */
+function gateBlocks(i) {
+  if (isPromised() || i <= reqIdx || current > reqIdx) return false;
+  return true;
+}
 function go(i, fromHistory) {
   if (busy || !opened || i === current || i < 0 || i >= pages.length) return;
+  if (endedNo && i > gpIdx) return;
+  if (gateBlocks(i)) {
+    if (current !== reqIdx) { i = reqIdx; if (i === current) return; }
+    else {
+      promiseHint.className = "small error"; promiseHint.textContent = "Please tap \u201cI promise\u201d first. It keeps Avree safe.";
+      promiseBtn.focus({ preventScroll: true }); buzz(30); return;
+    }
+  }
   busy = true; navigated = true;
   $("#nextBtn").classList.remove("nudge");
   $("#book").style.setProperty("--dir", i > current ? 1 : -1);
@@ -1076,7 +1130,7 @@ addEventListener("keydown", (e) => {
 let tx = 0, ty = 0;
 addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener("touchend", (e) => {
-  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .pledge, .curtain")) return;
+  if (e.target.closest("input, textarea, .viewer, .sky, .scratch, .cake, .promise-btn, .curtain")) return;
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
   if (Math.abs(dx) > 60 && Math.abs(dy) < 70) go(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
@@ -1099,6 +1153,7 @@ function openInvite() {
   setTimeout(() => { busy = false; }, TURN);
   burst(innerWidth / 2, innerHeight / 2, 60);
   buzz(20);
+  updateGuide();
   pages[0].setAttribute("tabindex", "-1"); pages[0].focus({ preventScroll: true });
   setTimeout(() => { if (!navigated && !reduceMotion) $("#nextBtn").classList.add("nudge"); }, 5000);
 }
@@ -1343,41 +1398,15 @@ if (!reduceMotion) {
   document.addEventListener("visibilitychange", () => { amb.classList.toggle("paused", document.hidden); curtain.classList.toggle("paused", document.hidden); });
 }
 
-/* ---------- A request: press and hold to promise ---------- */
-const pledge = $("#pledge");
-let holdTimer = null, promised = false;
-function confirmPledge() {
-  if (promised) return;
-  promised = true;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  pledge.classList.add("done");
-  pledge.setAttribute("aria-pressed", "true");
-  $("#pledgeText").textContent = "You promised. Thank you!";
-  $("#pledgeHint").textContent = "";
-  const s = $("#stamp"); s.hidden = false; s.classList.add("show");
-  const r = pledge.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top, 40);
-  buzz([15, 30, 15]);
-}
-pledge.addEventListener("pointerdown", (e) => {
-  if (promised) return;
-  if (pledge.setPointerCapture) pledge.setPointerCapture(e.pointerId);
-  pledge.classList.add("holding");
-  $("#pledgeHint").textContent = "Keep holding...";
-  holdTimer = setTimeout(confirmPledge, 1000);
+/* ---------- A request: tick "I promise" before the next page ---------- */
+promiseBtn.addEventListener("click", () => {
+  if (isPromised()) return;
+  promiseBtn.setAttribute("aria-pressed", "true");
+  promiseBtn.textContent = "I promise \u2713";
+  promiseHint.className = "small"; promiseHint.textContent = "Thank you for taking care of Avree.";
+  updateNav();
+  const r = promiseBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 30); buzz([15, 30, 15]);
 });
-function cancelHold() {
-  if (promised || !pledge.classList.contains("holding")) return;
-  clearTimeout(holdTimer);
-  pledge.classList.remove("holding");
-  $("#pledgeHint").textContent = "Hold a little longer to promise.";
-}
-pledge.addEventListener("pointerup", cancelHold);
-pledge.addEventListener("pointercancel", cancelHold);
-pledge.addEventListener("pointerleave", cancelHold);
-pledge.addEventListener("contextmenu", (e) => e.preventDefault());
-pledge.addEventListener("click", (e) => { if (e.detail === 0) confirmPledge(); }); // keyboard (Enter or Space)
 
 /* ---------- Add to Apple or Outlook calendar (.ics) ---------- */
 document.addEventListener("click", (e) => {
@@ -1396,79 +1425,9 @@ document.addEventListener("click", (e) => {
   burst(e.clientX, e.clientY, 24);
 });
 
-/* ---------- RSVP ---------- */
-const form = $("#rsvpForm"), status = $("#status");
-let guests = 1;
-function setGuests(n) {
-  guests = Math.min(20, Math.max(1, n));
-  $("#guestsOut").textContent = guests;
-  $("#minus").disabled = guests === 1;
-  $("#plus").disabled = guests === 20;
-  updatePreview();
-}
-$("#minus").addEventListener("click", () => { setGuests(guests - 1); buzz(8); });
-$("#plus").addEventListener("click", () => { setGuests(guests + 1); buzz(8); });
-const isGoing = () => form.elements.going.value === "yes";
-function composeMessage(name) {
-  const when = fmtDate.format(start);
-  let t = isGoing()
-    ? `Hi! This is ${name}. We will be at Avree's christening on ${when}. Number of guests: ${guests}.`
-    : `Hi! This is ${name}. Sorry, we can't make it to Avree's christening on ${when}, but we are sending our love.`;
-  const m = $("#msg").value.trim();
-  if (m) t += ` Message: ${m}`;
-  return t;
-}
-function updatePreview() { $("#preview").textContent = composeMessage($("#name").value.trim() || "(your name)"); }
-form.addEventListener("input", updatePreview);
-form.addEventListener("change", () => { $("#guestsRow").hidden = !isGoing(); updatePreview(); });
-function buildMessage() {
-  const name = $("#name").value.trim();
-  if (!name) { status.className = "status error"; status.textContent = "Please enter your name first."; $("#name").focus(); return null; }
-  status.className = "status";
-  return composeMessage(name);
-}
-/* Open an app link. Thank the guest only after a real copy or after the page really lost focus
-   (the app opened). A silent failure (blocked sms: or viber:) shows a hint and no thank-you. */
-async function sendVia(url, what, ctx) {
-  const status = ctx ? ctx.st : $("#status");
-  const text = ctx ? ctx.build() : buildMessage(); if (!text) return;
-  let copied = false, left = false;
-  try { await navigator.clipboard.writeText(text); copied = true; } catch {}
-  const mark = () => { left = true; };
-  addEventListener("pagehide", mark); addEventListener("blur", mark);
-  const vis = () => { if (document.hidden) left = true; };
-  document.addEventListener("visibilitychange", vis);
-  location.href = url;
-  status.textContent = `Opening ${what}...` + (copied ? " Your reply is copied too. Paste it if it does not appear." : "");
-  setTimeout(() => {
-    removeEventListener("pagehide", mark); removeEventListener("blur", mark);
-    document.removeEventListener("visibilitychange", vis);
-    if (left || copied) {
-      status.textContent = left ? `Press send in ${what} to finish your reply.` + (copied ? " (Reply copied too.)" : "") : `Could not open ${what}. Your reply is copied. Paste it into a message to us.`;
-      if (ctx) ctx.done(); else { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }
-    } else {
-      status.className = "status error";
-      status.textContent = `Could not open ${what}. Please select the reply above and send it to us yourself.`;
-    }
-  }, 1500);
-}
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (CONFIG.SHEET_URL) { const t = buildMessage(); if (t) sheetSend({ kind: "rsvp", name: $("#name").value.trim(), answer: isGoing() ? "yes" : "no", guests: isGoing() ? guests : 0, note: $("#msg").value.trim(), hp: form.elements.hp_url.value }, status, $("#sendBtn"), () => { thank(); if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50); }); return; }
-  if (!CONFIG.rsvpPhone) { const t = buildMessage(); if (t) copy(t); return; }
-  const t = composeMessage($("#name").value.trim());
-  sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app");
-});
-$("#msgrBtn").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger"));
-$("#vbrBtn").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber"));
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
-  catch { status.textContent = "Copy didn't work. Please select and copy the reply above."; return; }
-  thank();
-  if (isGoing()) burst(innerWidth / 2, innerHeight / 2, 50);
-}
+/* ---------- Godparent answer: one clean row in the Sheet (kind=godparent), same Code.gs format ---------- */
 /* Save a reply to the Google Sheet. no-cors + text/plain avoids a CORS preflight, so the answer is opaque:
-   only a network failure or timeout counts as an error. The Messenger, Viber and copy buttons stay as backup. */
+   only a network failure or timeout counts as an error. */
 async function sheetSend(p, st, btn, ok) {
   const label = btn.textContent;
   st.className = "status"; st.textContent = "Sending..."; btn.disabled = true;
@@ -1482,55 +1441,64 @@ async function sheetSend(p, st, btn, ok) {
     clearTimeout(tm);
   }
   btn.disabled = false;
-  if (good) { st.textContent = "Sent. Thank you!"; ok(); }
-  else { st.className = "status error"; st.textContent = "We could not send that just now. Please tap the button to try again, or use Copy, Messenger or Viber."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
+  if (good) { st.textContent = ""; ok(); }
+  else { st.className = "status error"; st.textContent = "We could not send that just now. Please check your internet and tap the button to try again."; btn.textContent = "Try again"; setTimeout(() => { if (btn.textContent === "Try again") btn.textContent = label; }, 60000); }
 }
-setGuests(1);
-function thank() {
-  const c = $("#thankCard");
-  c.textContent = isGoing() ? `Thank you, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Thank you, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
-  c.hidden = false;
+const gpForm = $("#gpForm"), gpSt = $("#gpStatus");
+let gpAns = "yes", gpGuests = 1, gpSent = false, gpChanged = false;
+function gpSetGuests(n) {
+  gpGuests = Math.min(20, Math.max(1, n));
+  $("#gpGuestsOut").textContent = gpGuests;
+  $("#gpMinus").disabled = gpGuests === 1;
+  $("#gpPlus").disabled = gpGuests === 20;
 }
-
-/* ---------- Godparent request: Yes / decline, same reply flow as the RSVP ---------- */
-const gpSt = $("#gpStatus"), gpf = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
-function gpCompose(name) {
-  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
-  return gpf("gpAns") === "yes"
-    ? `Hi! This is ${name}. Yes, I'd be honored to be Avree's ${role.toLowerCase()}!`
-    : `Hi! This is ${name}. Thank you for thinking of me. I'm sorry, I can't be Avree's ${role.toLowerCase()}, but I'm sending all my love.`;
+$("#gpMinus").addEventListener("click", () => { gpSetGuests(gpGuests - 1); buzz(8); });
+$("#gpPlus").addEventListener("click", () => { gpSetGuests(gpGuests + 1); buzz(8); });
+gpSetGuests(1);
+function gpOpen(ans) {
+  if (gpSent) return;
+  gpAns = ans;
+  const yes = ans === "yes";
+  $("#gpYes").classList.toggle("ghost", !yes); $("#gpNo").classList.toggle("ghost", yes);
+  $("#gpYes").setAttribute("aria-expanded", String(yes)); $("#gpNo").setAttribute("aria-expanded", String(!yes));
+  $("#gpTitle").textContent = yes ? "Thank you! Tell us a little more." : "We understand. If you like, tell us your name.";
+  $("#gpNameLbl").textContent = yes ? "Your name" : "Your name (optional)";
+  $("#gpGuestsRow").hidden = !yes; $("#gpNoteRow").hidden = !yes; $("#gpRoleRow").hidden = !yes;
+  $("#gpBday").hidden = yes;
+  endedNo = !yes; updateNav();   // "no" ends the slides for this guest; "yes" carries on
+  gpSt.className = "status"; gpSt.textContent = "";
+  gpForm.hidden = false; $("#gpChange").hidden = false;
+  $("#gpTitle").focus({ preventScroll: false });
 }
-const gpUpdate = () => { $("#gpPreview").textContent = gpCompose($("#gpName").value.trim() || "(your name)"); };
-$("#gpAsk").addEventListener("input", gpUpdate); $("#gpAsk").addEventListener("change", gpUpdate); gpUpdate();
-function gpBuild() {
-  const n = $("#gpName").value.trim();
-  if (!n) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return null; }
-  gpSt.className = "status"; return gpCompose(n);
-}
-function gpDone() {
-  const c = $("#gpThanks"), yes = gpf("gpAns") === "yes";
-  c.textContent = yes ? `Thank you, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Thank you, ${$("#gpName").value.trim()}. Thank you for thinking of us. We understand, and we love you.`;
-  c.hidden = false;
-  if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
-}
-if (CONFIG.SHEET_URL) { $("#gpSheet").hidden = false; $("#gpCopy").classList.add("ghost"); }
-$("#gpSheet").addEventListener("click", () => {
-  if (!gpBuild()) return;
-  const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
-  sheetSend({ kind: "godparent", name: $("#gpName").value.trim(), answer: gpf("gpAns"), guests: "", note: role, hp: document.querySelector("#gpAsk input[name=hp_url]").value }, gpSt, $("#gpSheet"), gpDone);
+/* "Change my mind": back to the first choice. A new send adds a new row; the note says it was changed. */
+$("#gpChange").addEventListener("click", () => {
+  if (gpSent) gpChanged = true;
+  gpSent = false; endedNo = false;
+  gpForm.hidden = true; $("#gpBday").hidden = true; $("#gpThanks").hidden = true; $("#gpChange").hidden = true;
+  $("#gpYes").disabled = false; $("#gpNo").disabled = false;
+  $("#gpYes").classList.remove("ghost"); $("#gpNo").classList.add("ghost");
+  $("#gpYes").setAttribute("aria-expanded", "false"); $("#gpNo").setAttribute("aria-expanded", "false");
+  gpSt.className = "status"; gpSt.textContent = ""; $("#gpSend").textContent = "Send my answer";
+  updateNav(); $("#gpYes").focus();
 });
-const gpCtx = { st: gpSt, build: gpBuild, done: gpDone };
-if (!CONFIG.rsvpPhone) $("#gpSms").hidden = true; else $("#gpSms").hidden = false;
-if (CONFIG.rsvpMessenger) $("#gpMsgr").hidden = false;
-if (CONFIG.rsvpViber) $("#gpVbr").hidden = false;
-$("#gpSms").addEventListener("click", () => { const t = gpBuild(); if (t) sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app", gpCtx); });
-$("#gpMsgr").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger", gpCtx));
-$("#gpVbr").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber", gpCtx));
-$("#gpCopy").addEventListener("click", async () => {
-  const t = gpBuild(); if (!t) return;
-  try { await navigator.clipboard.writeText(t); gpSt.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
-  catch { gpSt.textContent = "Copy didn't work. Please select and copy the answer above."; return; }
-  gpDone();
+$("#gpYes").addEventListener("click", () => gpOpen("yes"));
+$("#gpNo").addEventListener("click", () => gpOpen("no"));
+gpForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const yes = gpAns === "yes";
+  let name = $("#gpName").value.trim();
+  if (!name && yes) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return; }
+  if (!name) name = "(no name given)";   // Code.gs needs a name; a "no" may stay anonymous
+  const role = gpForm.elements.gpRole.value === "ninong" ? "Ninong" : "Ninang";
+  const msg = yes ? $("#gpMsg").value.trim() : "";
+  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: ((gpChanged ? "Changed my mind. " : "") + (yes ? role + (msg ? ": " + msg : "") : "")).trim(), hp: gpForm.elements.hp_url.value };
+  sheetSend(payload, gpSt, $("#gpSend"), () => {
+    gpSent = true;
+    gpForm.hidden = true; $("#gpYes").disabled = true; $("#gpNo").disabled = true;
+    $("#gpThanksText").textContent = yes ? `Thank you, ${name}! You made our hearts so happy.` : `Thank you for thinking of us. We understand, and we love you.`;
+    $("#gpThanks").hidden = false; $("#gpThanks").focus({ preventScroll: false });
+    if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
+  });
 });
 
 /* ---------- Confetti ---------- */
