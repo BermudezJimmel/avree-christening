@@ -1,21 +1,22 @@
 # Fill-in list (christening)
 
-**This repo is public.** Anyone can read it, and git history keeps anything you commit. Do **not** put a GCash number, GCash QR, phone number or private home address here.
+**This repo is public.** Anyone can read it, and git history keeps anything you commit. Do **not** put a phone number or private home address here.
 
 Edit the `CONFIG` block (`<script>` near the bottom of `index.html`).
 
 | Field | Now | Fill in |
 |---|---|---|
-| `start` | `2026-12-12T10:00:00+08:00` (placeholder) | Real date and binyag time, Philippine time (+08:00) |
-| `events[0]` | "Your church name here", "Church address, City, Philippines" | Church name, address, map text (`mapQuery`), time |
-| `program` | Sample times | Real times (format `9:30 AM`) |
-| `godparents` | "Ninong name here", "Ninang name here" | Ninong and ninang names, one per line |
-| `#gpAsk` block (HTML) | "Will you be our Ninong / Ninang for baby Avree?" with Yes / "If not, we understand" | Reword if you like. It uses the same reply buttons as the RSVP (`rsvpPhone`, `rsvpMessenger`, `rsvpViber`). Copy always works |
+| `start` | **DONE** - `2027-01-16T10:00:00+08:00` (Saturday, January 16, 2027, 10:00 AM, Philippine time) | Change here to move the date or time. The countdown, calendar buttons and reply text follow it |
+| `events[0]` | **DONE** - Santa Krus Parish, Diocese of Novaliches, `time: "10:00 AM"`. `mapUrl` = https://maps.app.goo.gl/3WmakFAShv5BtNgM7. `note` = parking note (park at SM Caloocan). `walkUrl` = https://maps.app.goo.gl/eXvovzK2LuduwatG7 ("Walking guide from SM Caloocan" button) | Edit these fields to change the place, note or links |
+| `program` | **DONE** - 9:30 AM guests arrive, 10:00 AM ceremony | Real times (format `9:30 AM`) |
+| Music | **DONE** - YouTube video id `-K40fnHrekY` (`MUSIC_ID` in the script). Loops. Starts when the guest opens the curtain. Small mute button top right. If YouTube is blocked, the page works without music | Change `MUSIC_ID` for another video |
+| Gifts page | **DONE** - `images/gift-qr.png` (QR card only) with the line "Scan with your banking app" | Replace the PNG to change the QR. The repo is public, so the account name on the QR is public |
+| `#gpAsk` block (HTML) | "Will you be our Ninong / Ninang for baby Avree?" with Yes / "If not, we understand" | Reword if you like. It uses the same reply buttons as the RSVP (`rsvpPhone`, `rsvpMessenger`, `rsvpViber`). Copy my answer always works |
 | `godNote` | Warm message | Change the words if you like |
-| `rsvpNote` | "reply by December 1, 2026" | Real deadline |
+| `rsvpNote` | "Please reply soon so we can prepare enough seats." | Add a real deadline date if you want one |
 | `rsvpPhone`, `rsvpMessenger`, `rsvpViber` | empty (buttons hidden) | Only if you accept a public contact |
 | `SHEET_URL` | **DONE** - set to the Apps Script `/exec` URL; replies are saved to the Google Sheet | Already filled in. Clear it to go back to the copy / text / Messenger / Viber flow. Setup steps are in `JIMAVI/sheets-rsvp/SETUP.md`, kept outside this public repo |
 
-Plain HTML to edit by hand: `<noscript>` block (date, church, deadline, contact line) and the `<meta>` tags in `<head>`. `og:url` and `og:image` already point to https://bermudezjimmel.github.io/avree-christening/.
+Plain HTML to edit by hand: `<noscript>` block (date, church, parking note, map links) and the `<meta>` tags in `<head>`. `og:url` and `og:image` already point to https://bermudezjimmel.github.io/avree-christening/.
 
-Images: `images/og-image.png` is the link preview card (1200x630, text "Christening"). `images/avree-1.jpg` to `avree-7.jpg` are not added. Order is in `images/README.txt`.
+Images: `images/og-image.png` is the link preview card (1200x630, text "Christening"). `images/avree-1.jpg` to `avree-8.jpg` are not added. Order is in `images/README.txt`.
