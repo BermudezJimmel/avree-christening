@@ -536,6 +536,7 @@
     <p><strong>Saturday, January 16, 2027, 10:00 AM</strong></p>
     <p>Christening: Santa Krus Parish (Diocese of Novaliches). Map: <a href="https://maps.app.goo.gl/3WmakFAShv5BtNgM7">https://maps.app.goo.gl/3WmakFAShv5BtNgM7</a></p>
     <p>Parking inside the parish is limited. We prefer you park at SM Caloocan for security and convenience. Walking guide: <a href="https://maps.app.goo.gl/eXvovzK2LuduwatG7">https://maps.app.goo.gl/eXvovzK2LuduwatG7</a></p>
+    <p>Then: Birthday reception, 11:00 AM to 1:00 PM, Jollibee Deparo Bagumbong Drive Thru, Deparo, Bagumbong, Caloocan City, Philippines. Map: <a href="https://maps.app.goo.gl/FkGZKejgkFxCSUES8">https://maps.app.goo.gl/FkGZKejgkFxCSUES8</a>. There is parking, but it is limited.</p>
     <p>With love, Jim &amp; Angela Bermudez</p>
     <p>Turn on JavaScript to see the full interactive invitation.</p>
   </div>
@@ -777,12 +778,17 @@ const CONFIG = {
     { title: "Christening", time: "10:00 AM", place: "Santa Krus Parish", address: "Diocese of Novaliches", mapQuery: "Santa Krus Parish, Diocese of Novaliches",
       mapUrl: "https://maps.app.goo.gl/3WmakFAShv5BtNgM7",
       note: "Parking inside the parish is limited. We prefer you park at SM Caloocan for security and convenience.",
-      walkUrl: "https://maps.app.goo.gl/eXvovzK2LuduwatG7" }
+      walkUrl: "https://maps.app.goo.gl/eXvovzK2LuduwatG7" },
+    { title: "Then: Birthday reception", time: "11:00 AM to 1:00 PM", place: "Jollibee Deparo Bagumbong Drive Thru", address: "Deparo, Bagumbong, Caloocan City, Philippines",
+      mapUrl: "https://maps.app.goo.gl/FkGZKejgkFxCSUES8", wazeUrl: "https://waze.com/ul?ll=14.7524088%2C121.0169906&navigate=yes",
+      note: "There is parking, but it is limited.",
+      calTitle: "Avree's Birthday Reception", startIso: "2027-01-16T11:00:00+08:00", endIso: "2027-01-16T13:00:00+08:00" }
   ],
   // Times must look like "9:30 AM" so the page can mark the step that is happening now on the day.
   program: [
     { time: "9:30 AM",  text: "Guests arrive at the church" },
-    { time: "10:00 AM", text: "Christening ceremony" }
+    { time: "10:00 AM", text: "Christening ceremony" },
+    { time: "11:00 AM", text: "Then: Birthday reception at Jollibee Deparo" }
   ],
   // Paste the Google Apps Script /exec URL here to save replies to your Google Sheet (see FILL-IN.md). Leave empty to keep the old behaviour.
   SHEET_URL: "https://script.google.com/macros/s/AKfycbwIn-v72w4hRVQP1nPIeNsas8ebk5JqtRyreeYfZdBnn2bl-M1KpCj92I8EzjVh3w7h/exec"
@@ -827,9 +833,12 @@ $("#hosts").textContent = CONFIG.hosts;
 $("#book").inert = true; $("#book").setAttribute("aria-hidden", "true");
 $(".nav").inert = true;
 
+const evTitle = (ev) => ev.calTitle || EVENT_TITLE;
+const evStart = (ev) => ev.startIso ? new Date(ev.startIso) : start;
+const evEnd = (ev) => ev.endIso ? new Date(ev.endIso) : endTime;
 const gcalUrl = (ev) => "https://calendar.google.com/calendar/render?action=TEMPLATE"
-  + "&text=" + encodeURIComponent(EVENT_TITLE)
-  + "&dates=" + utc(start) + "/" + utc(endTime)
+  + "&text=" + encodeURIComponent(evTitle(ev))
+  + "&dates=" + utc(evStart(ev)) + "/" + utc(evEnd(ev))
   + "&location=" + encodeURIComponent(ev.place + ", " + ev.address)
   + "&details=" + encodeURIComponent(CONFIG.hosts);
 
@@ -843,10 +852,10 @@ $("#events").innerHTML = CONFIG.events.map((e, i) => {
     ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
     <div class="actions">
       <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc(e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
-      <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc("https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
+      <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc(e.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
       ${e.walkUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.walkUrl)}">Walking guide from SM Caloocan</a>` : ""}
-      ${i === 0 ? `<a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
-      <button class="btn ghost" type="button" id="calBtn" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>` : ""}
+      <a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
+      <button class="btn ghost calBtn" type="button" data-ev="${i}" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>
     </div>
   </article>`;
 }).join("");
@@ -1410,17 +1419,18 @@ promiseBtn.addEventListener("click", () => {
 
 /* ---------- Add to Apple or Outlook calendar (.ics) ---------- */
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("#calBtn")) return;
-  const ev = CONFIG.events[0];
+  const cb = e.target.closest(".calBtn");
+  if (!cb) return;
+  const ev = CONFIG.events[+cb.dataset.ev];
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Avree Invitation//EN", "BEGIN:VEVENT",
-    "UID:avree-" + start.getTime() + "@invitation", "DTSTAMP:" + utc(new Date()),
-    "DTSTART:" + utc(start), "DTEND:" + utc(endTime),
-    "SUMMARY:" + EVENT_TITLE,
+    "UID:avree-" + evStart(ev).getTime() + "@invitation", "DTSTAMP:" + utc(new Date()),
+    "DTSTART:" + utc(evStart(ev)), "DTEND:" + utc(evEnd(ev)),
+    "SUMMARY:" + evTitle(ev),
     "LOCATION:" + (ev.place + ", " + ev.address).replace(/[,;]/g, m => "\\" + m),
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "avree-christening.ics";
+  a.download = ev.calTitle ? "avree-reception.ics" : "avree-christening.ics";
   document.body.appendChild(a); a.click(); a.remove();
   burst(e.clientX, e.clientY, 24);
 });
