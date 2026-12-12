@@ -554,7 +554,6 @@
           <div class="preview"><p class="lbl">Your answer will say</p><p id="gpPreview"></p></div>
           <div class="form-actions">
             <button class="btn" type="button" id="gpSheet" hidden>Send my answer</button>
-            <button class="btn" type="button" id="gpCopy">Copy my answer</button>
             <button class="btn ghost" type="button" id="gpSms" hidden>Answer by text</button>
             <button class="btn ghost" type="button" id="gpMsgr" hidden>Answer on Messenger</button>
             <button class="btn ghost" type="button" id="gpVbr" hidden>Answer on Viber</button>
@@ -1513,7 +1512,7 @@ function gpDone() {
   c.hidden = false;
   if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
 }
-if (CONFIG.SHEET_URL) { $("#gpSheet").hidden = false; $("#gpCopy").classList.add("ghost"); }
+if (CONFIG.SHEET_URL) { $("#gpSheet").hidden = false; }
 $("#gpSheet").addEventListener("click", () => {
   if (!gpBuild()) return;
   const role = gpf("gpRole") === "ninong" ? "Ninong" : "Ninang";
@@ -1526,12 +1525,6 @@ if (CONFIG.rsvpViber) $("#gpVbr").hidden = false;
 $("#gpSms").addEventListener("click", () => { const t = gpBuild(); if (t) sendVia(`sms:+${CONFIG.rsvpPhone}?&body=${encodeURIComponent(t)}`, "your messages app", gpCtx); });
 $("#gpMsgr").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger", gpCtx));
 $("#gpVbr").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber", gpCtx));
-$("#gpCopy").addEventListener("click", async () => {
-  const t = gpBuild(); if (!t) return;
-  try { await navigator.clipboard.writeText(t); gpSt.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
-  catch { gpSt.textContent = "Copy didn't work. Please select and copy the answer above."; return; }
-  gpDone();
-});
 
 /* ---------- Confetti ---------- */
 const cv = $("#confetti"), ctx = cv.getContext("2d");
