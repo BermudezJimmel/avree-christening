@@ -536,7 +536,7 @@
     <p><strong>Saturday, January 16, 2027, 10:00 AM</strong></p>
     <p>Christening: Santa Krus Parish (Diocese of Novaliches). Map: <a href="https://maps.app.goo.gl/3WmakFAShv5BtNgM7">https://maps.app.goo.gl/3WmakFAShv5BtNgM7</a></p>
     <p>Parking inside the parish is limited. We prefer you park at SM Caloocan for security and convenience. Walking guide: <a href="https://maps.app.goo.gl/eXvovzK2LuduwatG7">https://maps.app.goo.gl/eXvovzK2LuduwatG7</a></p>
-    <p>Then: Birthday reception, 11:00 AM to 1:00 PM, Jollibee Deparo Bagumbong Drive Thru, Deparo, Bagumbong, Caloocan City, Philippines. Map: <a href="https://maps.app.goo.gl/FkGZKejgkFxCSUES8">https://maps.app.goo.gl/FkGZKejgkFxCSUES8</a>. There is parking, but it is limited.</p>
+    <p>Then: Birthday reception, 11:00 AM to 1:00 PM, Jollibee Deparo Bagumbong Drive Thru, Deparo, Bagumbong, Caloocan City, Philippines. Map: <a href="https://maps.app.goo.gl/FkGZKejgkFxCSUES8">https://maps.app.goo.gl/FkGZKejgkFxCSUES8</a>. There is parking, but it is limited. The reception is about 450 meters from the church. You can walk if you like, or take a tricycle. Sorry for the trouble. Route: <a href="https://maps.app.goo.gl/UG4Tr5PFNZ6YyWk97">https://maps.app.goo.gl/UG4Tr5PFNZ6YyWk97</a></p>
     <p>With love, Jim &amp; Angela Bermudez</p>
     <p>Turn on JavaScript to see the full interactive invitation.</p>
   </div>
@@ -782,6 +782,8 @@ const CONFIG = {
     { title: "Then: Birthday reception", time: "11:00 AM to 1:00 PM", place: "Jollibee Deparo Bagumbong Drive Thru", address: "Deparo, Bagumbong, Caloocan City, Philippines",
       mapUrl: "https://maps.app.goo.gl/FkGZKejgkFxCSUES8", wazeUrl: "https://waze.com/ul?ll=14.7524088%2C121.0169906&navigate=yes",
       note: "There is parking, but it is limited.",
+      routeNote: "The reception is about 450 meters from the church. You can walk if you like, or take a tricycle. Sorry for the trouble.",
+      routeUrl: "https://maps.app.goo.gl/UG4Tr5PFNZ6YyWk97",
       calTitle: "Avree's Birthday Reception", startIso: "2027-01-16T11:00:00+08:00", endIso: "2027-01-16T13:00:00+08:00" }
   ],
   // Times must look like "9:30 AM" so the page can mark the step that is happening now on the day.
@@ -850,9 +852,11 @@ $("#events").innerHTML = CONFIG.events.map((e, i) => {
     <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
     ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
+    ${e.routeNote ? `<p class="small">${esc(e.routeNote)}</p>` : ""}
     <div class="actions">
       <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc(e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
       <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc(e.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
+      ${e.routeUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.routeUrl)}">Route from church to the reception</a>` : ""}
       ${e.walkUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.walkUrl)}">Walking guide from SM Caloocan</a>` : ""}
       <a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
       <button class="btn ghost calBtn" type="button" data-ev="${i}" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>
