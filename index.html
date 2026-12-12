@@ -248,6 +248,7 @@
   .promise { display: flex; align-items: center; gap: .8rem; width: 100%; max-width: 26rem; min-height: 3.25rem; margin: .9rem 0 0; padding: .4rem 1.1rem; border: 2px solid var(--ube); border-radius: 999px; background: var(--white); color: var(--ube-deep); font-weight: 700; cursor: pointer; }
   .promise input { width: 1.7rem; height: 1.7rem; margin: 0; accent-color: var(--ube); flex: none; }
   .promise:focus-within { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .nav .btn[hidden] { display: none; }
   .nav .btn.locked { opacity: .5; cursor: not-allowed; }
   #promiseHint { margin-top: .5rem; min-height: 1.6em; }
   .pledge-fill { position: absolute; inset: 0; background: var(--mango); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
@@ -264,7 +265,8 @@
   .gp-form[hidden], .thank-card[hidden], #gpBday[hidden] { display: none; }
   .gp-choices { display: grid; gap: .6rem; margin-top: .7rem; }
   .gp-title { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--ube); }
-  #gpBday { margin-top: .8rem; display: grid; gap: .6rem; justify-items: center; }
+  #gpBday { margin-top: .8rem; display: grid; gap: .8rem; justify-items: center; text-align: center; }
+  #gpBday p { font-size: 1.15rem; margin: 0; }
   .gp-form fieldset { border: 0; padding: 0; margin: 0; }
   .gp-form legend { font-weight: 700; margin-bottom: .35rem; }
   .gp-form .btn[hidden] { display: none; }
@@ -565,11 +567,15 @@
           <button class="btn" type="button" id="gpYes" aria-controls="gpForm" aria-expanded="false">Yes, I'd be honored</button>
           <button class="btn ghost" type="button" id="gpNo" aria-controls="gpForm" aria-expanded="false">If not, we understand</button>
         </div>
+        <div class="thank-card" id="gpBday" role="status" hidden>
+          <p>You can still come to the birthday party if you want.</p>
+          <a class="btn" id="gpBdayLink" href="https://bermudezjimmel.github.io/avree-birthday/">Go to the birthday invitation</a>
+        </div>
         <form class="gp-form" id="gpForm" hidden novalidate>
           <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
           <h3 class="gp-title" id="gpTitle" tabindex="-1"></h3>
-          <div><label for="gpName">Your name</label><input type="text" id="gpName" autocomplete="name" maxlength="80"></div>
-          <fieldset>
+          <div><label for="gpName" id="gpNameLbl">Your name</label><input type="text" id="gpName" autocomplete="name" maxlength="80"></div>
+          <fieldset id="gpRoleRow">
             <legend>I would be Avree's</legend>
             <div class="choice">
               <label><input type="radio" name="gpRole" value="ninong" checked><span>Ninong</span></label>
@@ -592,10 +598,6 @@
         </form>
         <div class="thank-card" id="gpThanks" role="status" tabindex="-1" hidden>
           <p id="gpThanksText"></p>
-          <div id="gpBday" hidden>
-            <p>You can still come to the birthday party if you want.</p>
-            <a class="btn" href="https://bermudezjimmel.github.io/avree-birthday/">See the birthday invitation</a>
-          </div>
         </div>
       </div>
     </div>
@@ -998,7 +1000,8 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => e
 document.querySelectorAll(".event, .timeline li, .gp, .scratch, .count-wrap, .form-actions, .preview").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--rd", ((i % 3) * .08) + "s"); });
 const curtain = $("#curtain"), gateCard = $("#gateCard"), dotsEl = $("#dots");
 let current = 0, busy = true, opened = false, navigated = false;
-const promiseChk = $("#promiseChk"), promiseHint = $("#promiseHint"), reqIdx = pages.findIndex(p => p.id === "pgRequest");
+let endedNo = false;   // true once a guest answers "If not, we understand": no slides after this one
+const promiseChk = $("#promiseChk"), promiseHint = $("#promiseHint"), reqIdx = pages.findIndex(p => p.id === "pgRequest"), gpIdx = pages.findIndex(p => p.id === "pgGodparents");
 const TURN = reduceMotion ? 0 : 300;
 
 pages.forEach((p, i) => {
@@ -1015,6 +1018,7 @@ function updateNav() {
   const locked = current === reqIdx && !promiseChk.checked && current < pages.length - 1;
   $("#nextBtn").setAttribute("aria-disabled", locked ? "true" : "false");
   $("#nextBtn").classList.toggle("locked", locked);
+  $("#nextBtn").hidden = endedNo && current >= gpIdx;
   [...dotsEl.children].forEach((d, i) => d.setAttribute("aria-current", i === current ? "true" : "false"));
   $("#count").textContent = `${pages[current].dataset.title} (${current + 1} of ${pages.length})`;
 }
@@ -1060,6 +1064,7 @@ function gateBlocks(i) {
 }
 function go(i, fromHistory) {
   if (busy || !opened || i === current || i < 0 || i >= pages.length) return;
+  if (endedNo && i > gpIdx) return;
   if (gateBlocks(i)) {
     if (current !== reqIdx) { i = reqIdx; if (i === current) return; }
     else {
@@ -1421,8 +1426,11 @@ function gpOpen(ans) {
   const yes = ans === "yes";
   $("#gpYes").classList.toggle("ghost", !yes); $("#gpNo").classList.toggle("ghost", yes);
   $("#gpYes").setAttribute("aria-expanded", String(yes)); $("#gpNo").setAttribute("aria-expanded", String(!yes));
-  $("#gpTitle").textContent = yes ? "Thank you! Tell us a little more." : "We understand. Please tell us your name.";
-  $("#gpGuestsRow").hidden = !yes; $("#gpNoteRow").hidden = !yes;
+  $("#gpTitle").textContent = yes ? "Thank you! Tell us a little more." : "We understand. If you like, tell us your name.";
+  $("#gpNameLbl").textContent = yes ? "Your name" : "Your name (optional)";
+  $("#gpGuestsRow").hidden = !yes; $("#gpNoteRow").hidden = !yes; $("#gpRoleRow").hidden = !yes;
+  $("#gpBday").hidden = yes;
+  endedNo = !yes; updateNav();   // "no" ends the slides for this guest; "yes" carries on
   gpSt.className = "status"; gpSt.textContent = "";
   gpForm.hidden = false;
   $("#gpTitle").focus({ preventScroll: false });
@@ -1431,17 +1439,17 @@ $("#gpYes").addEventListener("click", () => gpOpen("yes"));
 $("#gpNo").addEventListener("click", () => gpOpen("no"));
 gpForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = $("#gpName").value.trim();
-  if (!name) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return; }
   const yes = gpAns === "yes";
+  let name = $("#gpName").value.trim();
+  if (!name && yes) { gpSt.className = "status error"; gpSt.textContent = "Please enter your name first."; $("#gpName").focus(); return; }
+  if (!name) name = "(no name given)";   // Code.gs needs a name; a "no" may stay anonymous
   const role = gpForm.elements.gpRole.value === "ninong" ? "Ninong" : "Ninang";
   const msg = yes ? $("#gpMsg").value.trim() : "";
-  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: role + (msg ? ": " + msg : ""), hp: gpForm.elements.hp_url.value };
+  const payload = { kind: "godparent", name, answer: gpAns, guests: yes ? gpGuests : 0, note: yes ? role + (msg ? ": " + msg : "") : "", hp: gpForm.elements.hp_url.value };
   sheetSend(payload, gpSt, $("#gpSend"), () => {
     gpSent = true;
     gpForm.hidden = true; $("#gpYes").disabled = true; $("#gpNo").disabled = true;
-    $("#gpThanksText").textContent = yes ? `Thank you, ${name}! You made our hearts so happy.` : `Thank you, ${name}. Thank you for thinking of us. We understand, and we love you.`;
-    $("#gpBday").hidden = yes;
+    $("#gpThanksText").textContent = yes ? `Thank you, ${name}! You made our hearts so happy.` : `Thank you for thinking of us. We understand, and we love you.`;
     $("#gpThanks").hidden = false; $("#gpThanks").focus({ preventScroll: false });
     if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
   });
