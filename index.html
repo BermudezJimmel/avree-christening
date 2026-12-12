@@ -9,7 +9,7 @@
 <!-- og:url and image URLs point to this repo's GitHub Pages address. Change them if the page moves (see FILL-IN.md). -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avree's Christening">
-<meta property="og:description" content="You're invited to Avree's binyag. Ninong and ninang, you are our chosen godparents. Tap to open.">
+<meta property="og:description" content="You're invited to Avree's christening. Ninong and ninang, you are our chosen godparents. Tap to open.">
 <meta property="og:url" content="https://bermudezjimmel.github.io/avree-christening/">
 <meta property="og:image" content="https://bermudezjimmel.github.io/avree-christening/images/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -184,6 +184,14 @@
   .gift-detail { margin-top: .5rem; font-weight: 700; }
   .qr { display: block; width: 11rem; height: auto; margin-top: .75rem; border-radius: .5rem; background: #fff; }
 
+  .gift-qr { margin: .5rem auto 0; text-align: center; }
+  .gift-qr img { display: block; margin: 0 auto .5rem; width: auto; max-width: min(100%, 17rem); max-height: 46svh; height: auto; border-radius: 1rem; box-shadow: 0 .4rem 1.2rem rgba(42,27,71,.18); }
+  .gift-qr figcaption { font-weight: 700; color: var(--ube); }
+  .music-btn { position: fixed; top: max(.6rem, env(safe-area-inset-top, 0px)); right: max(.6rem, env(safe-area-inset-right, 0px)); z-index: 60; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ube); background: rgba(255,255,255,.95); color: var(--ube); cursor: pointer; box-shadow: 0 2px 8px rgba(42,27,71,.25); }
+  .music-btn svg { width: 24px; height: 24px; }
+  .music-btn:focus-visible { outline: 3px solid var(--ube); outline-offset: 2px; }
+  .music-btn[hidden] { display: none; }
+  #ytp { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
   /* Program */
   .timeline { list-style: none; padding: 0; border-left: 2px dotted var(--gold); margin-left: .5rem; }
   .timeline li { position: relative; line-height: 1.4; padding: 0 0 .8rem 1.5rem; display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; }
@@ -474,12 +482,12 @@
 
 <noscript>
   <div class="ns">
-    <p>Imbitasyon</p>
+    <p>Invitation</p>
     <h1>Avree</h1>
-    <p>You're invited to the binyag (christening) of Avree Bermudez. Ninong and ninang, will you be our godparents?</p>
-    <p><strong>Saturday, December 12, 2026, 10:00 AM</strong> (placeholder date)</p>
-    <p>Binyag: Your church name here, Church address, City, Philippines</p>
-    <p>Please reply by December 1, 2026. Contact: your phone number here.</p>
+    <p>You're invited to the christening of Avree Bermudez. Ninong and ninang, will you be our godparents?</p>
+    <p><strong>Saturday, January 16, 2027, 10:00 AM</strong></p>
+    <p>Christening: Santa Krus Parish (Diocese of Novaliches). Map: <a href="https://maps.app.goo.gl/3WmakFAShv5BtNgM7">https://maps.app.goo.gl/3WmakFAShv5BtNgM7</a></p>
+    <p>Parking inside the parish is limited. We prefer you park at SM Caloocan for security and convenience. Walking guide: <a href="https://maps.app.goo.gl/eXvovzK2LuduwatG7">https://maps.app.goo.gl/eXvovzK2LuduwatG7</a></p>
     <p>With love, Jim &amp; Angela Bermudez</p>
     <p>Turn on JavaScript to see the full interactive invitation.</p>
   </div>
@@ -507,7 +515,7 @@
   <!-- 1 Welcome -->
   <section class="page p-banig banig active" id="pgWelcome" data-title="Welcome" aria-label="Welcome">
     <div class="page-inner welcome">
-      <p>Join us for the binyag of</p>
+      <p>Join us for the christening of</p>
       <svg class="crown" viewBox="0 0 200 64" aria-hidden="true"><use href="#crownArt"/></svg>
       <h1>Avree</h1>
       <p class="surname">Bermudez</p>
@@ -555,10 +563,6 @@
           <p class="thank-card" id="gpThanks" role="status" hidden></p>
         </div>
       </div>
-      <div class="gp" id="gpSection">
-        <h2 class="title" style="font-size:1.6rem">Avree's ninongs and ninangs</h2>
-        <ul class="gp-list" id="gpList"></ul>
-      </div>
     </div>
   </section>
 
@@ -603,6 +607,18 @@
     <div class="page-inner">
       <h2 class="title">How the day goes</h2>
       <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- Gifts -->
+  <section class="page p-white" id="pgGifts" data-title="Gifts" aria-label="Gifts">
+    <div class="page-inner">
+      <h2 class="title">A gift for Avree</h2>
+      <p class="note">Your love is the best gift. If you wish to give a monetary gift, you can send it here.</p>
+      <figure class="gift-qr">
+        <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for a monetary gift to Jimmel Bermudez" decoding="async">
+        <figcaption>Scan with your banking app</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -656,14 +672,13 @@
         </div>
         <div class="form-actions">
           <button class="btn" type="submit" id="sendBtn">Send my reply by text</button>
-          <button class="btn ghost" type="button" id="copyBtn">Copy my reply</button>
           <button class="btn ghost" type="button" id="msgrBtn" hidden>Reply on Messenger</button>
           <button class="btn ghost" type="button" id="vbrBtn" hidden>Reply on Viber</button>
         </div>
         <p class="status" id="status" role="status"></p>
         <p class="thank-card" id="thankCard" role="status" hidden></p>
       </form>
-      <p class="thanks">Maraming salamat!</p>
+      <p class="thanks">Thank you so much!</p>
       <p class="hosts" id="hosts"></p>
     </div>
   </section>
@@ -687,7 +702,7 @@
   <div class="half l"></div>
   <div class="half r"></div>
   <div class="gate-card" id="gateCard">
-    <p>Imbitasyon</p>
+    <p>Invitation</p>
     <svg class="crown" viewBox="0 0 200 64" aria-hidden="true"><use href="#crownArt"/></svg>
     <h1>Avree</h1>
     <p>You're invited to a christening.</p>
@@ -709,17 +724,22 @@
 </div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div id="ytp" aria-hidden="true"></div>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Mute the music" aria-pressed="false" hidden></button>
 
 <script>
 /* ===== Edit everything here. All dates, places, and names come from this block. ===== */
 const CONFIG = {
-  // Placeholder date: Saturday, December 12, 2026, Philippine time (+08:00). Change to your real date.
-  start: "2026-12-12T10:00:00+08:00",
+  // Saturday, January 16, 2027, 10:00 AM, Philippine time (+08:00).
+  start: "2027-01-16T10:00:00+08:00",
   hosts: "With love, Jim & Angela Bermudez",
-  welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her binyag. Please join us for the blessing at church.",
+  welcome: "Avree is turning one, and we, Jim and Angela, are celebrating her christening. Please join us for the blessing at church.",
   godNote: "Ninong and ninang, of all the people we love, we chose you to guide our baby girl. Thank you for saying yes. Your place is beside us at the altar.",
   events: [
-    { title: "Binyag (Christening)", time: "10:00 AM", place: "Your church name here", address: "Church address, City, Philippines", mapQuery: "Your church name here" }
+    { title: "Christening", time: "10:00 AM", place: "Santa Krus Parish", address: "Diocese of Novaliches", mapQuery: "Santa Krus Parish, Diocese of Novaliches",
+      mapUrl: "https://maps.app.goo.gl/3WmakFAShv5BtNgM7",
+      note: "Parking inside the parish is limited. We prefer you park at SM Caloocan for security and convenience.",
+      walkUrl: "https://maps.app.goo.gl/eXvovzK2LuduwatG7" }
   ],
   // Times must look like "9:30 AM" so the page can mark the step that is happening now on the day.
   program: [
@@ -727,9 +747,7 @@ const CONFIG = {
     { time: "10:00 AM", text: "Christening ceremony" }
   ],
   ruleNote: "Avree is still very small, and her immune system is still growing. Please do not kiss her. Smiles, waves, and hellos are very welcome. If you have a cough or cold, we kindly ask that you keep a little distance. Thank you for loving her gently.",
-  // Ninong and ninang names, one per line. These are placeholders. Replace them.
-  godparents: ["Ninong name here", "Ninang name here"],
-  rsvpNote: "Please reply by December 1, 2026 so we can prepare enough seats.",
+  rsvpNote: "Please reply soon so we can prepare enough seats.",
   // Your mobile number in international format, digits only. Example: 639171234567. Leave empty to hide "Send by text".
   rsvpPhone: "",
   // Your Messenger username (the part after m.me/). Example: jim.bermudez. Leave empty to hide the Messenger button.
@@ -773,10 +791,10 @@ lines($("#welcome"), CONFIG.welcome);
 $("#sdDay").textContent = part({ weekday: "long" });
 $("#sdDate").textContent = part({ month: "long", day: "numeric" });
 $("#sdYear").textContent = part({ year: "numeric" });
-$("#sdTime").textContent = `The binyag starts at ${CONFIG.events[0].time}`;
+$("#sdTime").textContent = `The christening starts at ${CONFIG.events[0].time}`;
 lines($("#gpNote"), CONFIG.godNote, ["you are our chosen godparents"]);
 lines($("#ruleNote"), CONFIG.ruleNote, ["Please do not kiss her."]);
-lines($("#rsvpNote"), CONFIG.rsvpNote, ["December 1, 2026"]);
+lines($("#rsvpNote"), CONFIG.rsvpNote);
 $("#hosts").textContent = CONFIG.hosts;
 if (!CONFIG.rsvpPhone && !CONFIG.SHEET_URL) $("#sendBtn").hidden = true;
 if (CONFIG.SHEET_URL) $("#sendBtn").textContent = "Send my reply";
@@ -798,9 +816,11 @@ $("#events").innerHTML = CONFIG.events.map((e, i) => {
     <h3>${esc(e.title)}</h3>
     <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
+    ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
     <div class="actions">
-      <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc("https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
+      <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc(e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
       <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc("https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
+      ${e.walkUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.walkUrl)}">Walking guide from SM Caloocan</a>` : ""}
       ${i === 0 ? `<a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
       <button class="btn ghost" type="button" id="calBtn" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>` : ""}
     </div>
@@ -808,11 +828,6 @@ $("#events").innerHTML = CONFIG.events.map((e, i) => {
 }).join("");
 
 $("#timeline").innerHTML = CONFIG.program.map(p => `<li><time>${esc(p.time)}</time><span>${esc(p.text)}<em class="now-tag">Happening now</em></span></li>`).join("");
-
-if (CONFIG.godparents.length) {
-  $("#gpSection").hidden = false;
-  $("#gpList").innerHTML = CONFIG.godparents.map(n => `<li>${esc(n)}</li>`).join("");
-}
 
 /* ---------- Photo spots: images/avree-1.jpg to avree-7.jpg, one per page ---------- */
 const PHOTO_DIR = "images/", PHOTO_EXT = ".jpg";
@@ -1076,6 +1091,7 @@ function openInvite() {
   gateCard.classList.add("gone");
   if (reduceMotion) curtain.classList.add("fade"); // simple fade, no sliding
   else { curtain.style.removeProperty("--open"); curtain.classList.remove("closed"); }
+  musicOn = true; musicPlay(); musicBtn.hidden = musicDead;
   pages[0].classList.add("in");
   $("#book").inert = false; $("#book").removeAttribute("aria-hidden"); $(".nav").inert = false;
   reveal(pages[0]);
@@ -1086,6 +1102,33 @@ function openInvite() {
   pages[0].setAttribute("tabindex", "-1"); pages[0].focus({ preventScroll: true });
   setTimeout(() => { if (!navigated && !reduceMotion) $("#nextBtn").classList.add("nudge"); }, 5000);
 }
+/* ---------- Background music (YouTube IFrame API). Starts on the curtain swipe; page works if YouTube is blocked ---------- */
+const MUSIC_ID = "TCp-0kOHij8";
+let yt = null, ytReady = false, musicOn = false, musicMuted = false, musicDead = false;
+const musicBtn = $("#musicBtn");
+const ICON_ON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+musicBtn.innerHTML = ICON_ON;
+function musicPlay() { try { if (yt && ytReady) yt.playVideo(); } catch {} }
+window.onYouTubeIframeAPIReady = () => {
+  try {
+    yt = new YT.Player("ytp", { width: "1", height: "1", videoId: MUSIC_ID,
+      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: MUSIC_ID, playsinline: 1, rel: 0, disablekb: 1, fs: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { ytReady = true; if (musicOn) musicPlay(); },
+        onStateChange: (e) => { if (e.data === 0) { try { yt.playVideo(); } catch {} } },
+        onError: () => { musicBtn.hidden = true; musicOn = false; musicDead = true; }
+      } });
+  } catch {}
+};
+try { const ys = document.createElement("script"); ys.src = "https://www.youtube.com/iframe_api"; ys.async = true; ys.onerror = () => { musicDead = true; }; document.head.appendChild(ys); } catch {}
+musicBtn.addEventListener("click", () => {
+  musicMuted = !musicMuted;
+  try { musicMuted ? yt.mute() : yt.unMute(); } catch {}
+  musicBtn.innerHTML = musicMuted ? ICON_OFF : ICON_ON;
+  musicBtn.setAttribute("aria-pressed", String(musicMuted));
+  musicBtn.setAttribute("aria-label", musicMuted ? "Unmute the music" : "Mute the music");
+});
 const handle = $("#handle");
 let drag = null;
 const THRESHOLD = 0.4; // share of the full drag distance; less than this springs back
@@ -1165,7 +1208,7 @@ function pop(b, color) {
   popped++;
   const hint = $("#hint");
   if (popped === colors.length) {
-    hint.innerHTML = 'Salamat! Avree says see you soon. <button class="btn" style="padding:.5rem 1rem;margin-left:.4rem" id="again" type="button">Again</button>';
+    hint.innerHTML = 'Thank you! Avree says see you soon. <button class="btn" style="padding:.5rem 1rem;margin-left:.4rem" id="again" type="button">Again</button>';
     $("#again").addEventListener("click", () => { makeBalloons(); hint.textContent = "Tap the balloons."; });
     burst(innerWidth / 2, innerHeight * .4, 120);
   } else {
@@ -1240,7 +1283,7 @@ function tick() {
   const ms = start - Date.now();
   if (ms <= 0) {
     const over = Date.now() >= new Date(CONFIG.start.slice(0, 10) + "T00:00:00+08:00").getTime() + 864e5;
-    $("#cdLabel").textContent = over ? "Thank you for celebrating with Avree. Salamat sa inyong lahat!" : "Today is Avree's big day!";
+    $("#cdLabel").textContent = over ? "Thank you for celebrating with Avree. Thank you, everyone!" : "Today is Avree's big day!";
     $("#countRow").hidden = true; return;
   }
   let diff = ms;
@@ -1310,7 +1353,7 @@ function confirmPledge() {
   pledge.classList.remove("holding");
   pledge.classList.add("done");
   pledge.setAttribute("aria-pressed", "true");
-  $("#pledgeText").textContent = "You promised. Salamat!";
+  $("#pledgeText").textContent = "You promised. Thank you!";
   $("#pledgeHint").textContent = "";
   const s = $("#stamp"); s.hidden = false; s.classList.add("show");
   const r = pledge.getBoundingClientRect();
@@ -1369,8 +1412,8 @@ const isGoing = () => form.elements.going.value === "yes";
 function composeMessage(name) {
   const when = fmtDate.format(start);
   let t = isGoing()
-    ? `Hi! This is ${name}. We will be at Avree's binyag on ${when}. Number of guests: ${guests}.`
-    : `Hi! This is ${name}. Sorry, we can't make it to Avree's binyag on ${when}, but we are sending our love.`;
+    ? `Hi! This is ${name}. We will be at Avree's christening on ${when}. Number of guests: ${guests}.`
+    : `Hi! This is ${name}. Sorry, we can't make it to Avree's christening on ${when}, but we are sending our love.`;
   const m = $("#msg").value.trim();
   if (m) t += ` Message: ${m}`;
   return t;
@@ -1418,7 +1461,6 @@ form.addEventListener("submit", (e) => {
 });
 $("#msgrBtn").addEventListener("click", () => sendVia(`https://m.me/${encodeURIComponent(CONFIG.rsvpMessenger)}`, "Messenger"));
 $("#vbrBtn").addEventListener("click", () => sendVia(`viber://chat?number=%2B${CONFIG.rsvpViber}`, "Viber"));
-$("#copyBtn").addEventListener("click", () => { const t = buildMessage(); if (t) copy(t); });
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into Messenger, Viber, or text to send."; buzz(15); }
   catch { status.textContent = "Copy didn't work. Please select and copy the reply above."; return; }
@@ -1446,7 +1488,7 @@ async function sheetSend(p, st, btn, ok) {
 setGuests(1);
 function thank() {
   const c = $("#thankCard");
-  c.textContent = isGoing() ? `Salamat, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Salamat, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
+  c.textContent = isGoing() ? `Thank you, ${$("#name").value.trim()}! We can't wait to celebrate with you.` : `Thank you, ${$("#name").value.trim()}. We'll miss you and feel your love.`;
   c.hidden = false;
 }
 
@@ -1467,7 +1509,7 @@ function gpBuild() {
 }
 function gpDone() {
   const c = $("#gpThanks"), yes = gpf("gpAns") === "yes";
-  c.textContent = yes ? `Salamat, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Salamat, ${$("#gpName").value.trim()}. Thank you for thinking of us. We understand, and we love you.`;
+  c.textContent = yes ? `Thank you, ${$("#gpName").value.trim()}! You made our hearts so happy.` : `Thank you, ${$("#gpName").value.trim()}. Thank you for thinking of us. We understand, and we love you.`;
   c.hidden = false;
   if (yes) burst(innerWidth / 2, innerHeight / 2, 50);
 }
