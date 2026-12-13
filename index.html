@@ -643,7 +643,7 @@
       <h2 class="title">Save the date</h2>
       <p class="note" id="welcome"></p>
       <div class="scratch" id="scratch">
-        <div class="scratch-under">
+        <div class="scratch-under" id="scratchUnder" aria-hidden="true">
           <p class="sd-day" id="sdDay"></p>
           <p class="sd-date" id="sdDate"></p>
           <p class="sd-year" id="sdYear"></p>
@@ -828,10 +828,6 @@ const endTime = new Date(+start + 5 * 36e5);
 const sentences = (t) => t.split(/(?<=[.!?])\s+/);
 const lines = (el, t, bold) => { el.innerHTML = sentences(t).map(x => { let h = esc(x); (bold || []).forEach(b => { h = h.replace(esc(b), "<b>$&</b>"); }); return `<span class="ln">${h}</span>`; }).join(""); };
 lines($("#welcome"), CONFIG.welcome);
-$("#sdDay").textContent = part({ weekday: "long" });
-$("#sdDate").textContent = part({ month: "long", day: "numeric" });
-$("#sdYear").textContent = part({ year: "numeric" });
-$("#sdTime").textContent = `The christening starts at ${CONFIG.events[0].time}`;
 lines($("#gpNote"), CONFIG.godNote, ["you are our chosen godparents"]);
 $("#hosts").textContent = CONFIG.hosts;
 $("#book").inert = true; $("#book").setAttribute("aria-hidden", "true");
@@ -846,12 +842,13 @@ const gcalUrl = (ev) => "https://calendar.google.com/calendar/render?action=TEMP
   + "&location=" + encodeURIComponent(ev.place + ", " + ev.address)
   + "&details=" + encodeURIComponent(CONFIG.hosts);
 
+const whenHtml = (e) => `<span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b>`;
 const evCard = (e, i, withRoute) => {
   const q = encodeURIComponent(e.mapQuery || e.address);
   return `
   <article class="event">
     <h3>${esc(e.title)}</h3>
-    <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
+    <p class="when"${i === 0 ? " hidden data-secret" : ""}>${i === 0 ? "" : whenHtml(e)}</p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
     ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
     <div class="actions">
@@ -1345,6 +1342,13 @@ function checkScratch() {
 function revealDate() {
   if (sDone) return;
   sDone = true;
+  /* The date text is only put on the page now, so it is not in the page before the reveal. */
+  $("#sdDay").textContent = part({ weekday: "long" });
+  $("#sdDate").textContent = part({ month: "long", day: "numeric" });
+  $("#sdYear").textContent = part({ year: "numeric" });
+  $("#sdTime").textContent = `The christening starts at ${CONFIG.events[0].time}`;
+  $("#scratchUnder").removeAttribute("aria-hidden");
+  document.querySelectorAll("#events [data-secret]").forEach(el => { el.innerHTML = whenHtml(CONFIG.events[0]); el.hidden = false; });
   sCv.classList.add("done");
   $("#revealBtn").hidden = true;
   $("#scratchHint").hidden = true;
