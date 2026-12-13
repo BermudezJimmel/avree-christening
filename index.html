@@ -252,6 +252,19 @@
   .wish .small { margin-top: .3rem; }
 
   /* A request: hold to promise */
+  .dress-line { display: flex; align-items: center; gap: .7rem; margin: .3rem 0 0; line-height: 1.35; }
+  .swatch { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; border: 2px solid var(--gold, #E3B341); box-shadow: 0 1px 4px rgba(94,37,64,.25); }
+  .event.dress { margin-top: 1rem; }
+  .events .event + .event, .events .event + .route { margin-top: 1rem; }
+  .route { border-left: 6px solid var(--mango); padding-left: 1.1rem; }
+  .route .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: .6rem; }
+  h3.sub { font-family: var(--display); font-weight: 400; color: var(--ube-deep); font-size: 1.4rem; line-height: 1.15; margin: 1.1rem 0 .3rem; }
+  .the-end { text-align: center; margin-top: 1.2rem; padding: 1rem .5rem; border-top: 2px dotted var(--gold, #E3B341); }
+  .see-you { margin: 0; font-family: var(--display); font-size: clamp(1.9rem, 9vw, 2.6rem); color: var(--ube-deep); line-height: 1.1; }
+  .with-love { margin: .4rem 0 0; font-size: 1.1rem; color: var(--plum); }
+  .sparkle { display: inline-block; animation: twk 2s ease-in-out infinite; }
+  @keyframes twk { 50% { transform: scale(1.25) rotate(12deg); opacity: .7; } }
+  @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }
   .rules { margin: .7rem 0 .4rem 1.2rem; padding: 0; line-height: 1.5; text-align: left; }
   .rules li { margin-bottom: .35rem; }
   .promise-btn { display: block; width: 100%; max-width: 26rem; margin-top: .9rem; }
@@ -624,8 +637,8 @@
     </div>
   </section>
 
-  <!-- 3 Save the date -->
-  <section class="page p-mist" id="pgDate" data-title="Save the date" aria-label="Save the date">
+  <!-- 3 Date and place -->
+  <section class="page p-mist" id="pgDate" data-title="Date and place" aria-label="Date and place">
     <div class="page-inner">
       <h2 class="title">Save the date</h2>
       <p class="note" id="welcome"></p>
@@ -649,34 +662,28 @@
           <div><strong id="cdS">0</strong><span>seconds</span></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 3 When and where -->
-  <section class="page p-white" id="pgWhere" data-title="When and where" aria-label="When and where">
-    <div class="page-inner">
-      <h2 class="title">When and where</h2>
       <div class="events" id="events"></div>
     </div>
   </section>
 
-  <!-- 4 Program -->
-  <section class="page p-ube" id="pgProgram" data-title="How the day goes" aria-label="How the day goes">
+  <!-- 4 The day and dress code -->
+  <section class="page p-ube" id="pgProgram" data-title="The day and dress code" aria-label="The day and dress code">
     <div class="page-inner">
       <h2 class="title">How the day goes</h2>
       <ol class="timeline" id="timeline"></ol>
+      <div class="events" id="events2"></div>
+      <article class="event dress">
+        <h3>Dress code</h3>
+        <p class="dress-line"><span class="swatch" aria-hidden="true"></span><b>Ninongs and ninangs, please wear WHITE.</b></p>
+      </article>
     </div>
   </section>
 
-  <!-- Gifts -->
-  <section class="page p-white" id="pgGifts" data-title="Gifts" aria-label="Gifts">
+  <!-- 5 Gifts, health promise and goodbye -->
+  <section class="page p-mist" id="pgRequest" data-title="Gifts and a promise" aria-label="Gifts and a promise">
     <div class="page-inner">
-            <h2 class="title">A gift for Avree</h2>
-      <p class="note" style="margin-bottom:.9rem">Your presence is the best gift we could ask for. If you would like to give something for Avree, here are some ideas.</p>
-      <article class="event">
-        <h3>Gift ideas</h3>
-        <p>A small toy, a book, or some clothes for Avree is always welcome. You can hand it to us at the christening.</p>
-      </article>
+      <h2 class="title">A gift for Avree</h2>
+      <p class="note">Your presence is the best gift. If you wish to give something, a toy, a book or some clothes is welcome.</p>
       <details class="gift-opt">
         <summary>If you prefer, you can send a gift online</summary>
         <figure class="gift-qr">
@@ -684,23 +691,18 @@
           <figcaption>Scan with your banking app</figcaption>
         </figure>
       </details>
-    </div>
-  </section>
-
-  <!-- 7 A request -->
-  <section class="page p-mist" id="pgRequest" data-title="A request" aria-label="A request">
-    <div class="page-inner">
-      <h2 class="title">A request for Avree's health</h2>
-      <p class="note">Avree is still very small, and her body is still growing strong. Please help us keep her well.</p>
+      <h3 class="sub">A request for Avree's health</h3>
+      <p class="note">Avree is still very small. Please help us keep her well.</p>
       <ul class="rules">
         <li>Please stay home if you have a fever, cough or colds.</li>
         <li>Please wash or sanitize your hands before you hold Avree.</li>
         <li>Please, no kisses on the baby. Smiles, waves and hellos are very welcome.</li>
       </ul>
       <button class="btn promise-btn" id="promiseBtn" type="button" aria-pressed="false" aria-describedby="promiseHint">I promise</button>
-      <p class="small" id="promiseHint" aria-live="polite">Please tap the button to go to the next page.</p>
+      <p class="small" id="promiseHint" aria-live="polite">Please tap the button to finish.</p>
       <p class="thanks">Thank you so much!</p>
       <p class="hosts" id="hosts"></p>
+      <div class="the-end" id="theEnd"><p class="see-you"><span class="sparkle" aria-hidden="true">&#10024;</span> See you there! <span class="sparkle" aria-hidden="true">&#10024;</span></p><p class="with-love">Love, baby Avree <span aria-hidden="true">&#128150;</span></p></div>
     </div>
   </section>
 
@@ -844,7 +846,7 @@ const gcalUrl = (ev) => "https://calendar.google.com/calendar/render?action=TEMP
   + "&location=" + encodeURIComponent(ev.place + ", " + ev.address)
   + "&details=" + encodeURIComponent(CONFIG.hosts);
 
-$("#events").innerHTML = CONFIG.events.map((e, i) => {
+const evCard = (e, i, withRoute) => {
   const q = encodeURIComponent(e.mapQuery || e.address);
   return `
   <article class="event">
@@ -852,21 +854,28 @@ $("#events").innerHTML = CONFIG.events.map((e, i) => {
     <p class="when"><span class="ic" aria-hidden="true">&#128197;</span><b>${esc(fmtDate.format(start))}</b><br><span class="ic" aria-hidden="true">&#128337;</span><b>${esc(e.time)}</b></p>
     <p class="where"><span class="ic" aria-hidden="true">&#128205;</span><b>${esc(e.place)}</b><br><span class="ic" aria-hidden="true"></span>${esc(e.address)}</p>
     ${e.note ? `<p class="small">${esc(e.note)}</p>` : ""}
-    ${e.routeNote ? `<p class="small">${esc(e.routeNote)}</p>` : ""}
     <div class="actions">
       <a class="btn" target="_blank" rel="noopener" aria-label="Open in Google Maps" href="${esc(e.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + q)}">Google Maps</a>
       <a class="btn ghost" target="_blank" rel="noopener" aria-label="Open in Waze" href="${esc(e.wazeUrl || "https://waze.com/ul?q=" + q + "&navigate=yes")}">Waze</a>
-      ${e.routeUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.routeUrl)}">Route from church to the reception</a>` : ""}
       ${e.walkUrl ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(e.walkUrl)}">Walking guide from SM Caloocan</a>` : ""}
       <a class="btn ghost" target="_blank" rel="noopener" aria-label="Add to Google Calendar" href="${esc(gcalUrl(e))}">+ Google Calendar</a>
       <button class="btn ghost calBtn" type="button" data-ev="${i}" aria-label="Add to Apple or Outlook calendar">+ Apple / Outlook</button>
     </div>
   </article>`;
-}).join("");
+};
+const routeEv = CONFIG.events.find(e => e.routeUrl);
+const routeCard = routeEv ? `
+  <article class="route">
+    <h3 class="sub" style="margin-top:0">From church to the reception</h3>
+    <p class="small">${esc(routeEv.routeNote)}</p>
+    <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="${esc(routeEv.routeUrl)}">Route from church to the reception</a></div>
+  </article>` : "";
+$("#events").innerHTML = evCard(CONFIG.events[0], 0) + routeCard;
+$("#events2").innerHTML = CONFIG.events.slice(1).map((e, i) => evCard(e, i + 1)).join("");
 
 $("#timeline").innerHTML = CONFIG.program.map(p => `<li><time>${esc(p.time)}</time><span>${esc(p.text)}<em class="now-tag">Happening now</em></span></li>`).join("");
 
-/* ---------- Photo spots: images/avree-1.jpg to avree-7.jpg, one per page ---------- */
+/* ---------- Photo spots: images/avree-1.jpg to avree-5.jpg, one per page ---------- */
 const PHOTO_DIR = "images/", PHOTO_EXT = ".jpg";
 const spots = [];
 document.querySelectorAll(".page").forEach((pg, i) => {
