@@ -542,9 +542,19 @@
   .spot.f-arch::after, .spot.f-polaroid::after { content: ""; position: absolute; z-index: 2; right: -.35rem; bottom: .2rem; width: 1.2rem; height: 1.2rem; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.4s ease-in-out infinite alternate; pointer-events: none; }
   .spot.photo::after { display: none; }
   @keyframes floaty { from { translate: 0 0; } to { translate: 0 -4px; } }
+  .gift-opt { margin-top: .9rem; font-size: .95rem; }
+  .gift-opt summary { cursor: pointer; font-weight: 700; color: var(--ube); min-height: 2.75rem; display: flex; align-items: center; }
+  .gift-opt summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .5rem; border: 2px solid var(--ube); border-radius: 50%; line-height: 1; }
+  .gift-opt[open] summary::before { content: "\2212"; }
+  .gift-opt summary:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .gift-qr img { display: block; margin: 0 auto .5rem; width: auto; max-width: min(100%, 17rem); max-height: 46svh; height: auto; border-radius: 1rem; box-shadow: 0 .4rem 1.2rem rgba(42,27,71,.18); }
+  .gift-opt .gift-hint { margin: 0 0 .5rem; line-height: 1.45; }
+  .gift-qr { margin: .5rem auto 0; text-align: center; }
+  .gift-qr img { display: block; margin: 0 auto .5rem; width: auto; max-width: min(100%, 17rem); max-height: 46svh; height: auto; border-radius: 1rem; box-shadow: 0 .4rem 1.2rem rgba(42,27,71,.18); }
+  .gift-qr figcaption { font-weight: 700; color: var(--ube); }
   .gallery { margin-top: 1rem; }
   .gallery h3.sub { margin-top: 0; }
-  .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; padding: .3rem .2rem .5rem; }
+  .strip { display: grid; grid-template-columns: repeat(2, minmax(0, 9rem)); justify-content: center; gap: .45rem; padding: .3rem .2rem .5rem; }
   .strip .spot { width: 100%; aspect-ratio: 1; margin: 0; padding: .2rem; border-radius: .9rem; box-shadow: 0 .2rem .6rem rgba(94,37,64,.18); }
   .strip .spot:nth-child(odd) { rotate: -2deg; } .strip .spot:nth-child(even) { rotate: 2deg; }
   .strip .spot .spot-btn { border-radius: .7rem; }
@@ -710,6 +720,14 @@
     <div class="page-inner">
       <h2 class="title">A gift for Avree</h2>
       <p class="note">Your presence is the best gift. If you would like to give something, Avree would love learning toys, books and things to play with. Art and craft sets, puzzles and stacking blocks are lovely too.</p>
+      <details class="gift-opt">
+        <summary>If you prefer to give money instead</summary>
+        <p class="gift-hint">Totally optional. Your presence is the best gift.</p>
+        <figure class="gift-qr">
+          <img src="images/gift-qr.png" width="298" height="417" alt="Bank QR code for an online gift to Jimmel Bermudez" decoding="async" loading="lazy">
+          <figcaption>Scan with your banking app</figcaption>
+        </figure>
+      </details>
       <div class="gallery">
         <h3 class="sub">Smiles from baby Avree</h3>
         <div class="strip" id="strip"></div>
@@ -896,10 +914,10 @@ $("#events2").innerHTML = CONFIG.events.slice(1).map((e, i) => evCard(e, i + 1))
 
 $("#timeline").innerHTML = CONFIG.program.map(p => `<li><time>${esc(p.time)}</time><span>${esc(p.text)}<em class="now-tag">Happening now</em></span></li>`).join("");
 
-/* ---------- Photos: images/avree-1.jpg to avree-10.jpg. 1 to 5 sit on the pages, 6 to 10 are the gallery ---------- */
+/* ---------- Photos: images/avree-1.jpg to avree-7.jpg. 1 to 5 sit on the pages, 6 and 7 are the gallery ---------- */
 const PHOTO_DIR = "images/", PHOTO_EXT = ".jpg";
 /* width x height of each file, so the browser can reserve the space (no layout shift) */
-const PHOTO_SIZE = { 1: [1200, 800], 2: [1200, 800], 3: [1200, 800], 4: [1200, 1026], 5: [1200, 1039], 6: [1200, 1039], 7: [1200, 800], 8: [1200, 889], 9: [1080, 1200], 10: [782, 1200] };
+const PHOTO_SIZE = { 1: [1200, 800], 2: [1200, 800], 3: [1200, 800], 4: [1200, 1026], 5: [1200, 1039], 6: [1200, 1039], 7: [1200, 800] };
 const FRAMES = { 1: "f-arch", 2: "f-polaroid", 3: "f-scallop", 4: "f-arch", 5: "f-polaroid" };
 const spots = [];
 function makeSpot(n, cls) {
@@ -922,7 +940,7 @@ document.querySelectorAll(".page").forEach((pg, i) => {
   if (n === 1) inner.insertBefore(fig, inner.firstChild);
   else { const head = document.createElement("div"); head.className = "head"; h.before(head); head.append(h, fig); }
 });
-for (let n = 6; n <= 10; n++) $("#strip").append(makeSpot(n, "mini"));
+for (let n = 6; n <= 7; n++) $("#strip").append(makeSpot(n, "mini"));
 
 /* ---------- Photo viewer: full-screen, swipe, pinch/double-tap zoom, Back closes it ---------- */
 const pv = $("#viewer"), pvImg = $("#pvImg"), pvStage = $("#pvStage"), pvCap = $("#pvCap");
